@@ -1,0 +1,1883 @@
+SyMoNeuRaL FULL SYSTEM (Fully Expanded, Chunked Assembly)
+
+
+PROJECT 1 — CreateBackendSyMoNeuRaL (FULL EXPANDED)
+===================================================
+
+Overview:
+Project 1 establishes the entire backend foundation for SyMoNeuRaL:
+- Backend folder structure
+- REST API
+- Landing page backend
+- Demo reel endpoint
+- SyMon LLM stub
+- Static file hosting
+- CORS & security
+- Logging & config
+- Instructions for running locally
+- Base placeholders for Projects 2–5
+
+------------------------------------------------------------
+1. Directory Structure
+------------------------------------------------------------
+symoneural/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── config.py
+│   ├── logger.py
+│   ├── router_root.py
+│   ├── router_demo.py
+│   ├── router_symon.py
+│   ├── static/
+│   │   └── demo_reel/
+│   ├── templates/
+│   └── utils/
+├── venv/
+├── requirements.txt
+├── README.md
+└── run.sh
+
+------------------------------------------------------------
+2. Backend Technologies
+------------------------------------------------------------
+Language: Python 3.11+
+Framework: FastAPI
+Server: Uvicorn
+Static Files: FastAPI StaticFiles
+Config: Pydantic BaseSettings
+Logging: Rotating logs
+
+------------------------------------------------------------
+3. Installation Instructions
+------------------------------------------------------------
+mkdir symoneural
+cd symoneural
+python3 -m venv venv
+source venv/bin/activate
+pip install fastapi uvicorn python-dotenv pydantic
+
+
+------------------------------------------------------------
+4. Create Backend Code (FULL)
+------------------------------------------------------------
+
+4.1 app/__init__.py
+-------------------
+# Empty file to define package
+
+4.2 app/config.py
+-----------------
+from pydantic import BaseSettings
+
+class Settings(BaseSettings):
+    app_name: str = "SyMoNeuRaL Backend"
+    debug: bool = True
+    version: str = "1.0.0"
+    allow_origins: list[str] = ["*"]
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
+
+4.3 app/logger.py
+-----------------
+import logging
+from logging.handlers import RotatingFileHandler
+
+def get_logger(name="symoneural"):
+    logger = logging.getLogger(name)
+    logger.setLevel(logging.INFO)
+
+    handler = RotatingFileHandler(
+        "symoneural.log",
+        maxBytes=5*1024*1024,
+        backupCount=3
+    )
+    fmt = logging.Formatter(
+        "[%(asctime)s] [%(levelname)s] %(message)s"
+    )
+    handler.setFormatter(fmt)
+
+    if not logger.handlers:
+        logger.addHandler(handler)
+
+    return logger
+
+4.4 router_root.py
+------------------
+from fastapi import APIRouter
+
+router = APIRouter()
+
+@router.get("/")
+async def root():
+    return {
+        "status": "ok",
+        "message": "Welcome to SyMoNeuRaL Backend"
+    }
+
+4.5 router_demo.py
+------------------
+from fastapi import APIRouter
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
+
+router = APIRouter()
+DEMO_PATH = Path(__file__).parent / "static" / "demo_reel"
+
+@router.get("/demo/list")
+async def list_demos():
+    return {
+        "files": [f.name for f in DEMO_PATH.iterdir() if f.is_file()]
+    }
+
+@router.get("/demo/{name}")
+async def get_demo(name: str):
+    file_path = DEMO_PATH / name
+    if not file_path.exists():
+        return {"error": "not found"}
+    return FileResponse(str(file_path))
+
+4.6 router_symon.py
+-------------------
+from fastapi import APIRouter
+import time
+
+router = APIRouter()
+
+@router.post("/symon/ask")
+async def symon_ask(payload: dict):
+    question = payload.get("question", "")
+    return {
+        "answer": f"[SyMon Stub] You asked: {question}",
+        "timestamp": time.time()
+    }
+
+
+4.7 app/main.py
+----------------
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
+from .config import settings
+from .router_root import router as root_router
+from .router_demo import router as demo_router
+from .router_symon import router as symon_router
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.version,
+    debug=settings.debug
+)
+
+# CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.allow_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Static files
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+# Routes
+app.include_router(root_router)
+app.include_router(demo_router, prefix="/api")
+app.include_router(symon_router, prefix="/api")
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+------------------------------------------------------------
+5. Running the Backend Locally
+------------------------------------------------------------
+uvicorn app.main:app --reload --port 8000
+
+Open:
+- http://localhost:8000
+- http://localhost:8000/docs
+- http://localhost:8000/api/demo/list
+- http://localhost:8000/api/symon/ask
+
+------------------------------------------------------------
+6. API Endpoint List
+------------------------------------------------------------
+GET /                  - root
+GET /health            - health check
+GET /api/demo/list     - list demo videos
+GET /api/demo/{name}   - get a demo file
+POST /api/symon/ask    - SyMon AI stub
+
+------------------------------------------------------------
+7. README.md Template
+------------------------------------------------------------
+# SyMoNeuRaL Backend (Project 1)
+Requirements:
+- Python 3.11+
+- FastAPI
+- Uvicorn
+
+Run:
+uvicorn app.main:app --reload --port 8000
+
+Routes:
+GET /
+GET /health
+GET /api/demo/list
+GET /api/demo/{name}
+POST /api/symon/ask
+
+------------------------------------------------------------
+END OF PROJECT 1 (FULL EXPANDED)
+------------------------------------------------------------
+
+PROJECT 2 — SyMoNeuRaLLayoutEngine (FULL EXPANDED)
+===================================================
+
+Overview:
+Project 2 adds the JSON-driven UI layout and theme transformation engine.
+
+It includes:
+- Layout presets
+- Component registry
+- Theme system
+- JSON Action operations
+- apply_actions() engine
+- /api/layout/render endpoint
+- Integration with Project 1
+- Full preset loader
+
+------------------------------------------------------------
+1. Directory Structure
+------------------------------------------------------------
+app/
+├── layout_engine/
+│   ├── __init__.py
+│   ├── engine.py
+│   ├── schemas.py
+│   ├── loader.py
+│   ├── actions.py
+│   └── presets/
+│       ├── landing.json
+│       ├── components.json
+│       ├── theme_default.json
+│       ├── theme_hurricanes.json
+
+------------------------------------------------------------
+2. Base Layout JSON Example (landing.json)
+------------------------------------------------------------
+{
+  "page": "landing",
+  "presets": {
+    "two_column": {
+      "rows": [
+        {
+          "id": "hero-row",
+          "cols": [
+            { "id": "hero-main", "width": 8, "components": ["hero-banner"] },
+            { "id": "hero-side", "width": 4, "components": ["cta-card"] }
+          ]
+        },
+        {
+          "id": "demo-row",
+          "cols": [
+            { "id": "demo-col", "width": 12, "components": ["demo-reel"] }
+          ]
+        }
+      ]
+    },
+    "single_column": {
+      "rows": [
+        {
+          "id": "hero-row",
+          "cols": [
+            { "id": "hero-main", "width": 12, "components": ["hero-banner","cta-card"] }
+          ]
+        }
+      ]
+    }
+  },
+  "defaultPreset": "two_column"
+}
+
+------------------------------------------------------------
+3. Component Definitions (components.json)
+------------------------------------------------------------
+{
+  "components": [
+    {
+      "id": "hero-banner",
+      "type": "HeroBanner",
+      "props": {
+        "title": "SyMoNeuRaL",
+        "subtitle": "AI-native layout engine",
+        "background": "dark"
+      }
+    },
+    {
+      "id": "cta-card",
+      "type": "CallToAction",
+      "props": {
+        "label": "Get Started",
+        "style": "primary"
+      }
+    },
+    {
+      "id": "demo-reel",
+      "type": "DemoReel",
+      "props": {
+        "count": 3,
+        "autoplay": true
+      }
+    }
+  ]
+}
+
+------------------------------------------------------------
+4. Theme Definitions (theme_default.json)
+------------------------------------------------------------
+{
+  "name": "Default",
+  "palette": {
+    "primary": "#2563EB",
+    "secondary": "#1E293B",
+    "background": "#FFFFFF",
+    "text": "#111827"
+  },
+  "typography": {
+    "headingFont": "Inter",
+    "bodyFont": "Inter",
+    "scale": 1.0
+  },
+  "radius": "md",
+  "shadows": "soft"
+}
+
+------------------------------------------------------------
+4b. Hurricanes Theme (theme_hurricanes.json)
+------------------------------------------------------------
+{
+  "name": "HurricanesDark",
+  "palette": {
+    "primary": "#CC0000",
+    "secondary": "#111827",
+    "background": "#020617",
+    "text": "#E5E7EB"
+  },
+  "typography": {
+    "headingFont": "Inter",
+    "bodyFont": "Inter",
+    "scale": 1.25
+  },
+  "radius": "md",
+  "shadows": "soft"
+}
+
+------------------------------------------------------------
+5. Core Layout Engine (engine.py - FULL)
+------------------------------------------------------------
+
+from __future__ import annotations
+from copy import deepcopy
+from typing import Any, Dict, List, Optional, TypedDict, Literal
+
+OpType = Literal[
+    "setTheme",
+    "swapLayoutPreset",
+    "updateComponentProps",
+    "toggleComponent"
+]
+
+class Action(TypedDict, total=False):
+    op: OpType
+    target: Optional[str]
+    value: Any
+
+State = Dict[str, Any]
+
+def apply_actions(state: State, actions: List[Action]) -> State:
+    new_state = deepcopy(state)
+    for action in actions:
+        new_state = apply_action(new_state, action)
+    return new_state
+
+def apply_action(state: State, action: Action) -> State:
+    op = action.get("op")
+
+    if op == "setTheme":
+        return _op_set_theme(state, action)
+
+    if op == "swapLayoutPreset":
+        return _op_swap_layout_preset(state, action)
+
+    if op == "updateComponentProps":
+        return _op_update_component_props(state, action)
+
+    if op == "toggleComponent":
+        return _op_toggle_component(state, action)
+
+    return deepcopy(state)
+
+def _op_set_theme(state: State, action: Action) -> State:
+    theme_name = action.get("value")
+    themes = state.get("themes", {})
+    if theme_name not in themes:
+        return deepcopy(state)
+
+    new_state = deepcopy(state)
+    new_state["currentTheme"] = theme_name
+    new_state["theme"] = themes[theme_name]
+    return new_state
+
+def _op_swap_layout_preset(state: State, action: Action) -> State:
+    preset_name = action.get("value")
+    presets = state.get("layoutPresets", {})
+
+    if preset_name not in presets:
+        return deepcopy(state)
+
+    new_state = deepcopy(state)
+    new_state["currentPreset"] = preset_name
+    new_state["layout"] = deepcopy(presets[preset_name])
+    return new_state
+
+def _op_update_component_props(state: State, action: Action) -> State:
+    target = action.get("target")
+    updates = action.get("value", {})
+
+    components = state.get("components", [])
+    new_components = []
+
+    for comp in components:
+        if comp.get("id") == target:
+            updated = deepcopy(comp)
+            old_props = updated.get("props", {})
+            updated["props"] = {**old_props, **updates}
+            new_components.append(updated)
+        else:
+            new_components.append(deepcopy(comp))
+
+    new_state = deepcopy(state)
+    new_state["components"] = new_components
+    return new_state
+
+def _op_toggle_component(state: State, action: Action) -> State:
+    target = action.get("target")
+    visible = action.get("value", True)
+
+    components = state.get("components", [])
+    new_components = []
+
+    for comp in components:
+        updated = deepcopy(comp)
+        if updated.get("id") == target:
+            updated["visible"] = visible
+        new_components.append(updated)
+
+    new_state = deepcopy(state)
+    new_state["components"] = new_components
+    return new_state
+
+
+------------------------------------------------------------
+6. Loader System (loader.py - FULL)
+------------------------------------------------------------
+
+import json
+from pathlib import Path
+
+BASE = Path(__file__).parent / "presets"
+
+def load_json(name: str):
+    path = BASE / name
+    with open(path, "r") as f:
+        return json.load(f)
+
+def load_base_state():
+    layout = load_json("landing.json")
+    components = load_json("components.json")["components"]
+    themes = {
+        "Default": load_json("theme_default.json"),
+        "HurricanesDark": load_json("theme_hurricanes.json")
+    }
+
+    base_state = {
+        "page": "landing",
+        "components": components,
+        "themes": themes,
+        "currentTheme": "Default",
+        "theme": themes["Default"],
+        "layoutPresets": layout["presets"],
+        "currentPreset": layout["defaultPreset"],
+        "layout": layout["presets"][layout["defaultPreset"]]
+    }
+
+    return base_state
+
+
+------------------------------------------------------------
+7. Layout Actions Schema (actions.py)
+------------------------------------------------------------
+
+from typing import Literal, TypedDict, Any
+
+class Action(TypedDict, total=False):
+    op: Literal[
+        "setTheme",
+        "swapLayoutPreset",
+        "updateComponentProps",
+        "toggleComponent"
+    ]
+    target: str
+    value: Any
+
+
+------------------------------------------------------------
+8. Layout API Router (router_layout.py)
+------------------------------------------------------------
+
+from fastapi import APIRouter
+from app.layout_engine.engine import apply_actions
+from app.layout_engine.loader import load_base_state
+
+router = APIRouter()
+
+@router.post("/layout/render")
+async def render_layout(payload: dict):
+    actions = payload.get("actions", [])
+    base = load_base_state()
+    final = apply_actions(base, actions)
+    return final
+
+
+------------------------------------------------------------
+9. Add Router to main.py
+------------------------------------------------------------
+
+from app.layout_engine.router_layout import router as layout_router
+app.include_router(layout_router, prefix="/api")
+
+
+------------------------------------------------------------
+10. Test Payload Example
+------------------------------------------------------------
+
+POST /api/layout/render
+
+{
+  "actions": [
+    { "op": "setTheme", "value": "HurricanesDark" },
+    { "op": "swapLayoutPreset", "value": "single_column" },
+    {
+      "op": "updateComponentProps",
+      "target": "hero-banner",
+      "value": { "title": "New Title" }
+    }
+  ]
+}
+
+
+------------------------------------------------------------
+END OF PROJECT 2 (FULL EXPANDED)
+------------------------------------------------------------
+
+PROJECT 3 — SyMoNeuRaLAuthCredits (FULL EXPANDED)
+===================================================
+
+Overview:
+Project 3 adds:
+- Full user authentication (email/password)
+- JWT login
+- Password hashing (bcrypt)
+- Credits per user
+- Credits ledger (history of + and -)
+- Authenticated routes
+- Admin credit management
+- Integration with Projects 1 & 4
+- SQLite database (upgradeable to Postgres later)
+
+------------------------------------------------------------
+1. Directory Structure
+------------------------------------------------------------
+app/
+├── auth/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── database.py
+│   ├── security.py
+│   ├── auth_utils.py
+│   ├── router_auth.py
+│   ├── router_credits.py
+│   ├── credits.py
+│   └── oauth_google.py (optional)
+
+------------------------------------------------------------
+2. Database Setup (database.py)
+------------------------------------------------------------
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, declarative_base
+
+DATABASE_URL = "sqlite:///./symoneural.db"
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
+
+Base = declarative_base()
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+------------------------------------------------------------
+3. Models (models.py)
+------------------------------------------------------------
+
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
+from sqlalchemy.orm import relationship
+from datetime import datetime
+from .database import Base
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True)
+    hashed_password = Column(String)
+    credits = Column(Integer, default=20)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    logs = relationship("CreditLog", back_populates="user")
+
+class CreditLog(Base):
+    __tablename__ = "credit_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    delta = Column(Integer)
+    reason = Column(String)
+    timestamp = Column(DateTime, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="logs")
+
+------------------------------------------------------------
+Run DB Initialization:
+------------------------------------------------------------
+python3 - << 'EOF'
+from app.auth.database import Base, engine
+Base.metadata.create_all(bind=engine)
+EOF
+
+
+------------------------------------------------------------
+4. Password Hashing + JWT System (security.py)
+------------------------------------------------------------
+
+from datetime import datetime, timedelta
+from passlib.context import CryptContext
+import jwt
+
+SECRET_KEY = "CHANGE_THIS_TO_A_SECURE_KEY"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+def create_access_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    expire = datetime.utcnow() + (expires_delta or timedelta(
+        minutes=ACCESS_TOKEN_EXPIRE_MINUTES
+    ))
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+
+def decode_access_token(token: str):
+    return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+
+
+------------------------------------------------------------
+5. Current User Utility (auth_utils.py)
+------------------------------------------------------------
+
+from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+
+from .database import get_db
+from .security import decode_access_token
+from .models import User
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+
+def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+    try:
+        payload = decode_access_token(token)
+        user_id = int(payload.get("sub"))
+    except:
+        raise HTTPException(401, "Invalid token")
+
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(401, "User not found")
+
+    return user
+
+
+------------------------------------------------------------
+6. Authentication Router (router_auth.py)
+------------------------------------------------------------
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from .database import get_db
+from .models import User
+from .security import hash_password, verify_password, create_access_token
+
+router = APIRouter()
+
+@router.post("/register")
+def register(payload: dict, db: Session = Depends(get_db)):
+    email = payload.get("email")
+    password = payload.get("password")
+
+    if db.query(User).filter(User.email == email).first():
+        raise HTTPException(400, "Email already registered")
+
+    user = User(
+        email=email,
+        hashed_password=hash_password(password)
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+
+    return {"status": "ok", "user_id": user.id}
+
+
+@router.post("/login")
+def login(payload: dict, db: Session = Depends(get_db)):
+    email = payload.get("email")
+    password = payload.get("password")
+
+    user = db.query(User).filter(User.email == email).first()
+    if not user or not verify_password(password, user.hashed_password):
+        raise HTTPException(400, "Invalid login")
+
+    token = create_access_token({"sub": str(user.id)})
+
+    return {
+        "status": "ok",
+        "token": token
+    }
+
+
+------------------------------------------------------------
+7. Credits System (credits.py)
+------------------------------------------------------------
+
+from sqlalchemy.orm import Session
+from datetime import datetime
+from .models import User, CreditLog
+
+def add_credits(db: Session, user: User, amount: int, reason: str):
+    user.credits += amount
+    log = CreditLog(
+        user_id=user.id,
+        delta=amount,
+        reason=reason
+    )
+    db.add(log)
+    db.commit()
+
+def deduct_credits(db: Session, user: User, amount: int, reason: str):
+    if user.credits < amount:
+        raise Exception("Insufficient credits")
+
+    user.credits -= amount
+    log = CreditLog(
+        user_id=user.id,
+        delta=-amount,
+        reason=reason
+    )
+    db.add(log)
+    db.commit()
+
+
+------------------------------------------------------------
+8. Credits Router (router_credits.py)
+------------------------------------------------------------
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from .database import get_db
+from .credits import add_credits, deduct_credits
+from .auth_utils import get_current_user
+from .models import User
+
+router = APIRouter()
+
+@router.get("/me")
+def get_my_credits(user = Depends(get_current_user)):
+    return {"credits": user.credits}
+
+@router.post("/add")
+def admin_add_credits(
+    payload: dict,
+    db: Session = Depends(get_db),
+    user = Depends(get_current_user)
+):
+    if user.id != 1:
+        raise HTTPException(403, "Admin only")
+
+    target_id = payload.get("user_id")
+    amount = payload.get("amount")
+    reason = payload.get("reason", "manual add")
+
+    target = db.query(User).filter(User.id == target_id).first()
+    add_credits(db, target, amount, reason)
+
+    return {"status": "ok"}
+
+@router.post("/deduct")
+def api_deduct(
+    payload: dict,
+    db: Session = Depends(get_db),
+    user = Depends(get_current_user)
+):
+    amount = payload.get("amount")
+    reason = payload.get("reason", "deduction")
+
+    deduct_credits(db, user, amount, reason)
+    return {"status": "ok"}
+
+
+------------------------------------------------------------
+9. Integration with main.py
+------------------------------------------------------------
+
+from app.auth.router_auth import router as auth_router
+from app.auth.router_credits import router as credits_router
+
+app.include_router(auth_router, prefix="/api/auth")
+app.include_router(credits_router, prefix="/api/credits")
+
+
+------------------------------------------------------------
+10. Credit Logic Notes for Project 4
+------------------------------------------------------------
+Stable Diffusion GPU generation requires credit deductions:
+
+Example inside SD generation path:
+deduct_credits(db, user, 3, reason="Stable Diffusion Generation")
+
+If credits < cost:
+- API returns error
+- No GPU job starts
+- No queue activity
+
+------------------------------------------------------------
+END OF PROJECT 3 (FULL EXPANDED)
+------------------------------------------------------------
+
+PROJECT 4 — SyMoNeuRaLStableDiffusionPipeline (FULL EXPANDED)
+===============================================================
+
+Overview:
+Project 4 adds full GPU Stable Diffusion image generation capability into SyMoNeuRaL.
+
+It includes:
+- GPU detection
+- SDXL + SD1.5 model loading
+- Diffusers integration
+- Headless compute support
+- Job queue system
+- Background worker thread
+- Image storage
+- API endpoints
+- Credit deduction (Project 3 integration)
+- Database job tracking
+
+------------------------------------------------------------
+1. Directory Structure
+------------------------------------------------------------
+app/
+└── sd/
+    ├── __init__.py
+    ├── sd_models.py
+    ├── sd_queue.py
+    ├── sd_worker.py
+    ├── sd_router.py
+    ├── sd_database.py
+    └── sd_output/
+        └── (generated images)
+
+------------------------------------------------------------
+2. Database Model for SD Jobs (sd_database.py)
+------------------------------------------------------------
+
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
+from sqlalchemy.orm import relationship
+from datetime import datetime
+
+from app.auth.database import Base
+
+class SDJob(Base):
+    __tablename__ = "sd_jobs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    prompt = Column(String)
+    negative_prompt = Column(String)
+    status = Column(String, default="queued")   # queued, processing, done, error
+    image_path = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    error_message = Column(String, nullable=True)
+
+    user = relationship("User")
+
+
+Run DB initialization:
+python3 - << 'EOF'
+from app.auth.database import Base, engine
+from app.sd.sd_database import SDJob
+Base.metadata.create_all(bind=engine)
+EOF
+
+------------------------------------------------------------
+3. Stable Diffusion Model Loader (sd_models.py)
+------------------------------------------------------------
+
+import torch
+from diffusers import StableDiffusionPipeline, StableDiffusionXLPipeline
+
+class SDModelManager:
+    def __init__(self):
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.sdxl = None
+        self.sd15 = None
+
+    def load_sdxl(self):
+        if self.sdxl is None:
+            self.sdxl = StableDiffusionXLPipeline.from_pretrained(
+                "stabilityai/stable-diffusion-xl-base-1.0",
+                torch_dtype=torch.float16 if self.device == "cuda" else torch.float32
+            ).to(self.device)
+        return self.sdxl
+
+    def load_sd15(self):
+        if self.sd15 is None:
+            self.sd15 = StableDiffusionPipeline.from_pretrained(
+                "runwayml/stable-diffusion-v1-5",
+                torch_dtype=torch.float16 if self.device == "cuda" else torch.float32
+            ).to(self.device)
+        return self.sd15
+
+sd_models = SDModelManager()
+
+
+------------------------------------------------------------
+4. Job Queue System (sd_queue.py)
+------------------------------------------------------------
+
+from queue import Queue
+
+sd_job_queue = Queue()
+
+
+------------------------------------------------------------
+5. Background Worker Thread (sd_worker.py)
+------------------------------------------------------------
+
+import threading
+import time
+import torch
+from pathlib import Path
+from sqlalchemy.orm import Session
+
+from app.auth.database import SessionLocal
+from app.sd.sd_models import sd_models
+from app.sd.sd_database import SDJob
+
+OUTPUT_DIR = Path(__file__).parent / "sd_output"
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+def process_sd_job(job_id: int):
+    db: Session = SessionLocal()
+    job = db.query(SDJob).filter(SDJob.id == job_id).first()
+
+    if not job:
+        return
+
+    job.status = "processing"
+    db.commit()
+
+    try:
+        # Load SDXL model (default)
+        pipe = sd_models.load_sdxl()
+
+        # Generate image
+        image = pipe(
+            prompt=job.prompt,
+            negative_prompt=job.negative_prompt
+        ).images[0]
+
+        # Save output
+        file_path = OUTPUT_DIR / f"{job_id}.png"
+        image.save(file_path)
+
+        job.status = "done"
+        job.image_path = str(file_path)
+        db.commit()
+
+    except Exception as e:
+        job.status = "error"
+        job.error_message = str(e)
+        db.commit()
+
+    finally:
+        db.close()
+
+
+def sd_worker_loop(queue):
+    while True:
+        job_id = queue.get()
+        process_sd_job(job_id)
+        queue.task_done()
+
+
+def start_sd_worker(queue):
+    t = threading.Thread(target=sd_worker_loop, args=(queue,), daemon=True)
+    t.start()
+
+
+------------------------------------------------------------
+6. Stable Diffusion API Router (sd_router.py)
+------------------------------------------------------------
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from pathlib import Path
+
+from app.auth.database import get_db
+from app.auth.auth_utils import get_current_user
+from app.auth.credits import deduct_credits
+from app.sd.sd_database import SDJob
+from app.sd.sd_queue import sd_job_queue
+
+router = APIRouter()
+
+COST_PER_IMAGE = 3
+
+@router.post("/generate")
+def generate_image(payload: dict,
+                   user = Depends(get_current_user),
+                   db: Session = Depends(get_db)):
+
+    prompt = payload.get("prompt", "")
+    negative = payload.get("negative", "")
+
+    if not prompt:
+        raise HTTPException(400, "Prompt required.")
+
+    # Deduct credits before running job
+    deduct_credits(db, user, COST_PER_IMAGE, "Stable Diffusion Generation")
+
+    job = SDJob(
+        user_id=user.id,
+        prompt=prompt,
+        negative_prompt=negative
+    )
+    db.add(job)
+    db.commit()
+    db.refresh(job)
+
+    sd_job_queue.put(job.id)
+
+    return {"job_id": job.id, "status": "queued"}
+
+
+@router.get("/status/{job_id}")
+def sd_status(job_id: int, db: Session = Depends(get_db)):
+    job = db.query(SDJob).filter(SDJob.id == job_id).first()
+    if not job:
+        raise HTTPException(404, "Job not found")
+
+    return {
+        "job_id": job.id,
+        "status": job.status,
+        "image_path": job.image_path,
+        "error": job.error_message
+    }
+
+
+@router.get("/image/{job_id}")
+def sd_image(job_id: int):
+    path = Path(__file__).parent / "sd_output" / f"{job_id}.png"
+    if not path.exists():
+        raise HTTPException(404, "Image not available")
+
+    from fastapi.responses import FileResponse
+    return FileResponse(str(path))
+
+
+------------------------------------------------------------
+7. Integrate Router + Start Worker in main.py
+------------------------------------------------------------
+
+from app.sd.sd_router import router as sd_router
+from app.sd.sd_queue import sd_job_queue
+from app.sd.sd_worker import start_sd_worker
+
+start_sd_worker(sd_job_queue)
+
+app.include_router(sd_router, prefix="/api/sd")
+
+
+------------------------------------------------------------
+8. Example Test Calls
+------------------------------------------------------------
+
+POST /api/sd/generate
+{
+  "prompt": "a futuristic AI interface glowing in neon blue",
+  "negative": "blurry, low quality"
+}
+
+GET /api/sd/status/1
+GET /api/sd/image/1
+
+
+------------------------------------------------------------
+END OF PROJECT 4 CHUNK 3
+------------------------------------------------------------
+
+------------------------------------------------------------
+9. Performance Tuning + Optimizations
+------------------------------------------------------------
+
+Stable Diffusion, especially SDXL, benefits heavily from GPU memory optimization.
+
+------------------------------------------------------------
+9.1 Enable Attention Slicing
+------------------------------------------------------------
+In sd_models.py after model load:
+
+pipe.enable_attention_slicing()
+
+This lowers VRAM usage ~20–25%.
+
+------------------------------------------------------------
+9.2 Enable VAE Tiling (optional)
+------------------------------------------------------------
+pipe.enable_vae_tiling()
+
+Useful if VRAM < 12 GB. Your GPU likely has plenty, but it's optional.
+
+------------------------------------------------------------
+9.3 Memory Notes
+------------------------------------------------------------
+Your Alienware R11 with NVIDIA GPU supports:
+- FP16 inference
+- CUDA graph acceleration
+- Large-batch generation
+- SDXL top speed
+
+CPU fallback works but is extremely slow.
+
+------------------------------------------------------------
+9.4 xFormers Acceleration
+------------------------------------------------------------
+Install:
+
+pip install xformers
+
+Then add after model load:
+
+pipe.enable_xformers_memory_efficient_attention()
+
+Boosts performance dramatically.
+
+------------------------------------------------------------
+9.5 Headless GPU Compute Mode
+------------------------------------------------------------
+No HDMI connection is required.
+NVIDIA driver supports full compute mode on Debian Trixie.
+
+------------------------------------------------------------
+9.6 Avoid Swap Thrashing
+------------------------------------------------------------
+Recommended system setting:
+
+sudo swapoff -a
+
+If RAM ≥ 32 GB and VRAM ≥ 16 GB, you don’t need swap.
+
+------------------------------------------------------------
+9.7 Worker Scaling
+------------------------------------------------------------
+One worker thread = one GPU fully used.
+
+For future scale:
+- Multi-worker per GPU (advanced)
+- Multi-GPU support (Project 6 potential)
+
+------------------------------------------------------------
+10. Troubleshooting
+------------------------------------------------------------
+
+If job never leaves "queued":
+- Worker thread not running
+- Check main.py includes start_sd_worker()
+- Check printing inside worker loop
+
+If job enters "error":
+- Check job.error_message in /api/sd/status/{id}
+
+If CUDA unavailable:
+- nvidia-smi
+- torch.cuda.is_available()
+- Ensure nvidia-driver installed via Debian's repo
+
+If images do not save:
+- Ensure sd_output/ directory exists and is writable
+
+------------------------------------------------------------
+END OF PROJECT 4 (FULL EXPANDED)
+------------------------------------------------------------
+
+PROJECT 5 — SyMoNeuRaLDeploy (FULL EXPANDED)
+=============================================
+
+Overview:
+Project 5 turns SyMoNeuRaL into a production-ready deployed system running on Debian Trixie.
+
+It includes:
+- Server environment setup
+- User accounts & permissions
+- File system layout
+- Python environment
+- System dependencies
+- Reverse proxy (Caddy)
+- Systemd service management
+- HTTPS + domain integration
+- Firewall hardening
+- Production logging
+
+------------------------------------------------------------
+1. SERVER ENVIRONMENT SETUP (DEBIAN TRIXIE)
+------------------------------------------------------------
+
+Your deployment target: Alienware R11 running Debian 13 (Trixie).
+
+------------------------------------------------------------
+1.1 Create Dedicated System User
+------------------------------------------------------------
+sudo adduser symon
+sudo usermod -aG sudo symon
+
+------------------------------------------------------------
+1.2 Create Deployment Directory
+------------------------------------------------------------
+sudo mkdir -p /opt/symoneural
+sudo chown -R symon:symon /opt/symoneural
+
+------------------------------------------------------------
+1.3 Install Core System Dependencies
+------------------------------------------------------------
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git ufw curl unzip
+
+------------------------------------------------------------
+1.4 Confirm GPU + Driver Functionality
+------------------------------------------------------------
+nvidia-smi
+
+If the GPU does not appear:
+- Ensure nvidia-driver installed
+- Ensure no Nouveau conflicts
+- Ensure Trixie sources.list is clean
+
+------------------------------------------------------------
+1.5 Network Preparation
+------------------------------------------------------------
+Required open ports:
+- 22 (SSH)
+- 80 (HTTP)
+- 443 (HTTPS)
+
+Ensure router forwards:
+- 80 → server
+- 443 → server
+
+------------------------------------------------------------
+1.6 Clone Project Codebase
+------------------------------------------------------------
+cd /opt/symoneural
+git clone https://github.com/YOUR_ACCOUNT/YOUR_REPO.git backend
+
+This is where the full SyMoNeuRaL backend lives.
+
+END OF PROJECT 5 CHUNK 1
+
+------------------------------------------------------------
+2. PYTHON BACKEND DEPLOYMENT (FULL)
+------------------------------------------------------------
+
+This prepares the SyMoNeuRaL backend to run as a permanent service.
+
+------------------------------------------------------------
+2.1 Create Virtual Environment
+------------------------------------------------------------
+cd /opt/symoneural/backend
+python3 -m venv venv
+source venv/bin/activate
+
+------------------------------------------------------------
+2.2 Install Backend Dependencies
+------------------------------------------------------------
+pip install --upgrade pip
+pip install fastapi uvicorn python-dotenv sqlalchemy passlib[bcrypt] pyjwt diffusers torch torchvision torchaudio pillow
+
+(If GPU-enabled PyTorch is needed, install CU121 wheel instead.)
+
+------------------------------------------------------------
+2.3 Create .env File (Production Config)
+------------------------------------------------------------
+nano .env
+
+Contents:
+APP_ENV=production
+SECRET_KEY=CHANGE_THIS_TO_A_LONG_RANDOM_STRING
+DEBUG=False
+
+------------------------------------------------------------
+2.4 Create run.sh Script
+------------------------------------------------------------
+nano run.sh
+
+#!/bin/bash
+source venv/bin/activate
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+chmod +x run.sh
+
+------------------------------------------------------------
+2.5 Create systemd Service (symoneural.service)
+------------------------------------------------------------
+sudo nano /etc/systemd/system/symoneural.service
+
+[Unit]
+Description=SyMoNeuRaL Backend
+After=network.target
+
+[Service]
+User=symon
+WorkingDirectory=/opt/symoneural/backend
+Environment="PATH=/opt/symoneural/backend/venv/bin"
+ExecStart=/opt/symoneural/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+
+------------------------------------------------------------
+2.6 Enable + Start Service
+------------------------------------------------------------
+sudo systemctl daemon-reload
+sudo systemctl enable symoneural
+sudo systemctl start symoneural
+
+------------------------------------------------------------
+2.7 Check Status
+------------------------------------------------------------
+systemctl status symoneural
+
+------------------------------------------------------------
+END OF PROJECT 5 CHUNK 2
+------------------------------------------------------------
+
+------------------------------------------------------------
+3. CADDY HTTPS REVERSE PROXY (FULL CONFIG)
+------------------------------------------------------------
+
+Caddy provides:
+- Automatic HTTPS (Let's Encrypt)
+- HTTP→HTTPS redirect
+- Reverse proxy to Uvicorn backend
+- Static site hosting for frontend
+- Logging
+- Zero‑downtime reloads
+
+------------------------------------------------------------
+3.1 Install Caddy (Official Repo)
+------------------------------------------------------------
+sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo apt-key add -
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+
+sudo apt update
+sudo apt install -y caddy
+
+------------------------------------------------------------
+3.2 Production Caddyfile
+------------------------------------------------------------
+sudo nano /etc/caddy/Caddyfile
+
+Paste FULL config:
+
+symoneural.com {
+    encode gzip
+
+    # ---- API ROUTING ----
+    handle_path /api/* {
+        reverse_proxy localhost:8000
+    }
+
+    # ---- FRONTEND STATIC FILES ----
+    handle {
+        root * /opt/symoneural/frontend/dist
+        file_server
+        try_files {path} /index.html
+    }
+
+    # ---- LOGGING ----
+    log {
+        output file /var/log/caddy/symoneural_access.log
+        format single_field common_log
+    }
+}
+
+# Optional internal test port (router HTTPS mgmt port passthrough)
+:8443 {
+    respond "SyMoNeuRaL Router HTTPS passthrough active" 200
+}
+
+------------------------------------------------------------
+3.3 Reload Caddy (Zero Downtime)
+------------------------------------------------------------
+sudo systemctl reload caddy
+
+------------------------------------------------------------
+3.4 Check Logs
+------------------------------------------------------------
+journalctl -u caddy -n 100 --no-pager
+tail -f /var/log/caddy/symoneural_access.log
+
+------------------------------------------------------------
+3.5 Directory Layout Expected
+------------------------------------------------------------
+/opt/symoneural/
+├── backend/        ← FastAPI backend
+└── frontend/       ← Built frontend (dist folder)
+    └── dist/
+        ├── index.html
+        ├── assets/
+        └── app.js
+
+------------------------------------------------------------
+3.6 SSL Certificate Notes
+------------------------------------------------------------
+Caddy automatically:
+- Obtains HTTPS certificates from Let's Encrypt
+- Renews certificates
+- Manages challenges
+- Handles redirects
+
+No manual openssl or certbot needed.
+
+------------------------------------------------------------
+END OF PROJECT 5 CHUNK 3
+------------------------------------------------------------
+
+------------------------------------------------------------
+4. FIREWALL, DNS, ROUTER, GPU & LOGGING (FULL)
+------------------------------------------------------------
+
+This chunk locks the system into a secure, production‑safe, 24/7‑ready configuration.
+
+============================================================
+4.1 FIREWALL HARDENING (UFW)
+============================================================
+
+Enable firewall:
+sudo ufw enable
+
+Allow SSH:
+sudo ufw allow 22
+
+Allow HTTP/HTTPS:
+sudo ufw allow 80
+sudo ufw allow 443
+
+Check rules:
+sudo ufw status
+
+============================================================
+4.2 DOMAIN + DNS CONFIGURATION
+============================================================
+
+Your domain: symoneural.com
+
+You can use:
+- No‑IP (dynamic)
+- Cloudflare (static or proxy)
+- Registrar DNS (A records)
+
+A RECORDS (required):
+symoneural.com  → YOUR_PUBLIC_IP
+www             → YOUR_PUBLIC_IP
+
+If you use No-IP:
+sudo apt install noip2 -y
+sudo noip2 -C
+sudo systemctl enable noip2
+sudo systemctl start noip2
+
+============================================================
+4.3 ROUTER CONFIGURATION
+============================================================
+
+Your ASUS router’s admin HTTPS must NOT consume ports 80/443.
+
+Use:
+- WAN HTTPS port: 8443
+- Router admin HTTP: disabled or alternate port
+
+PORT FORWARDING REQUIRED:
+WAN → Local Server
+80  → 80
+443 → 443
+
+This allows Caddy to successfully respond to Let's Encrypt challenges.
+
+============================================================
+4.4 GPU SETUP FOR STABLE DIFFUSION DEPLOYMENT
+============================================================
+
+Check GPU:
+nvidia-smi
+
+If CUDA isn’t detected:
+sudo apt install nvidia-driver
+sudo reboot
+
+Install CUDA toolkit:
+sudo apt install nvidia-cuda-toolkit
+
+Check:
+python3 - << 'EOF'
+import torch
+print("CUDA available:", torch.cuda.is_available())
+print("Device:", torch.cuda.get_device_name(0))
+EOF
+
+============================================================
+4.5 HEADLESS GPU MODE (NO HDMI REQUIRED)
+============================================================
+
+Create xorg config for compute‑only mode:
+
+sudo nano /etc/X11/xorg.conf
+
+Section "Device"
+    Identifier "Nvidia Card"
+    Driver "nvidia"
+    Option "AllowEmptyInitialConfiguration" "true"
+EndSection
+
+============================================================
+4.6 LOGGING & LOG ROTATION
+============================================================
+
+BACKEND LOGS:
+symoneural.log (rotating file handler used)
+
+CADDY LOGS:
+/var/log/caddy/symoneural_access.log
+
+SYSTEMD LOG:
+journalctl -u symoneural -n 200
+
+============================================================
+4.7 PERSISTENT DIRECTORIES
+============================================================
+
+Images:
+app/sd/sd_output/
+
+Database:
+symoneural.db
+
+Both should be backed up regularly.
+
+============================================================
+4.8 DIAGNOSTIC CHECKLIST
+============================================================
+
+CHECK 1 — Backend:
+curl http://localhost:8000/health
+
+CHECK 2 — Caddy:
+curl -I http://localhost
+
+CHECK 3 — HTTPS:
+curl -I https://symoneural.com
+
+CHECK 4 — SD Job Queue:
+POST /api/sd/generate
+
+CHECK 5 — Credits Working:
+GET /api/credits/me
+
+============================================================
+END OF PROJECT 5 CHUNK 4
+------------------------------------------------------------
+
+------------------------------------------------------------
+5. BACKUPS, ZERO-DOWNTIME UPDATES, SCALING (FULL)
+------------------------------------------------------------
+
+This final chunk completes the deployment architecture.
+
+============================================================
+5.1 BACKUPS (FULL PROCEDURE)
+============================================================
+
+Your critical data:
+- /opt/symoneural/backend/symoneural.db
+- /opt/symoneural/backend/app/sd/sd_output/
+- /opt/symoneural/backend/.env
+- /etc/caddy/Caddyfile
+
+Create backup:
+sudo tar -czvf symoneural_backup_$(date +%F).tar.gz /opt/symoneural/backend/symoneural.db /opt/symoneural/backend/app/sd/sd_output /opt/symoneural/backend/.env /etc/caddy/Caddyfile
+
+============================================================
+5.2 ZERO-DOWNTIME BACKEND UPDATES
+============================================================
+
+cd /opt/symoneural/backend
+git pull
+sudo systemctl restart symoneural
+
+This instantly restarts backend without crashing Caddy proxy.
+
+============================================================
+5.3 ZERO-DOWNTIME FRONTEND UPDATES
+============================================================
+
+Build in frontend directory:
+npm run build
+
+Deploy:
+cp -r dist/* /opt/symoneural/frontend/dist/
+
+Reload Caddy:
+sudo systemctl reload caddy
+
+============================================================
+5.4 CHECK SERVICE HEALTH AFTER UPDATES
+============================================================
+
+systemctl status symoneural
+journalctl -u symoneural -n 50
+tail -n 50 /var/log/caddy/symoneural_access.log
+
+============================================================
+5.5 CRASH RECOVERY (AUTO-RESTART)
+============================================================
+
+Handled automatically by systemd:
+Restart=always
+RestartSec=3
+
+If backend crashes:
+- Systemd restarts it
+- Caddy keeps serving HTTPS
+- Clients stay connected
+
+============================================================
+5.6 FUTURE SCALING PATH
+============================================================
+
+Your deployment supports future expansion:
+
+Level 1 — Single GPU (current)
+Level 2 — Multi-worker queue
+Level 3 — Multi-GPU (Project 6 potential)
+Level 4 — Distributed GPU cluster
+Level 5 — External worker nodes with message bus
+
+The system is architected to scale without refactoring.
+
+============================================================
+END OF PROJECT 5 (FULL EXPANDED)
+============================================================
+
+
+DEBIAN TRIXIE SETUP (FULL EXPANDED)
+====================================
+
+Overview:
+This section ensures Debian 13 (Trixie) is configured for:
+- Full hardware support
+- NVIDIA GPU compute
+- Stable Diffusion acceleration
+- Python development
+- Deployment safety
+- Firmware correctness (no Bookworm mixing)
+
+------------------------------------------------------------
+1. VERIFY DEBIAN TRIXIE
+------------------------------------------------------------
+Run:
+lsb_release -a
+
+Expected:
+Distributor ID: Debian
+Description:    Debian GNU/Linux 13 (trixie)
+Codename:       trixie
+
+------------------------------------------------------------
+2. CORRECT SOURCES.LIST (NO BOOKWORM)
+------------------------------------------------------------
+sudo nano /etc/apt/sources.list
+
+Paste exactly:
+
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+deb http://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
+
+# Backports
+deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware
+
+Then:
+sudo apt update
+sudo apt upgrade -y
+
+------------------------------------------------------------
+3. INSTALL HARDWARE FIRMWARE
+------------------------------------------------------------
+sudo apt install firmware-linux firmware-misc-nonfree firmware-iwlwifi firmware-realtek -y
+
+Fixes:
+- Intel WiFi, Bluetooth
+- Realtek Ethernet
+- Missing GPU/PCI firmware
+- Prevents boot warnings
+
+------------------------------------------------------------
+4. INSTALL NVIDIA DRIVER (OFFICIAL DEBIAN)
+------------------------------------------------------------
+sudo apt install nvidia-driver nvidia-detect -y
+sudo reboot
+
+Test:
+nvidia-smi
+
+------------------------------------------------------------
+5. INSTALL CUDA TOOLKIT
+------------------------------------------------------------
+sudo apt install nvidia-cuda-toolkit -y
+
+------------------------------------------------------------
+6. PYTORCH WITH CUDA SUPPORT
+------------------------------------------------------------
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu121
+
+Test:
+python3 - << 'EOF'
+import torch
+print("CUDA:", torch.cuda.is_available())
+print("GPU:", torch.cuda.get_device_name(0))
+EOF
+
+------------------------------------------------------------
+7. PYTHON DEVELOPMENT TOOLS
+------------------------------------------------------------
+sudo apt install build-essential pkg-config python3-dev libssl-dev -y
+
+Recommended venv:
+python3 -m venv ~/venv_symon
+source ~/venv_symon/bin/activate
+
+------------------------------------------------------------
+8. HEADLESS GPU MODE (NO HDMI NEEDED)
+------------------------------------------------------------
+sudo nano /etc/X11/xorg.conf
+
+Section "Device"
+    Identifier "Nvidia Card"
+    Driver "nvidia"
+    Option "AllowEmptyInitialConfiguration" "true"
+EndSection
+
+------------------------------------------------------------
+9. DISABLE NOUVEAU (IF NECESSARY)
+------------------------------------------------------------
+sudo nano /etc/modprobe.d/blacklist-nouveau.conf
+
+blacklist nouveau
+options nouveau modeset=0
+
+sudo update-initramfs -u
+sudo reboot
+
+------------------------------------------------------------
+10. WHAT *NOT* TO DO
+------------------------------------------------------------
+❌ Don’t mix Bookworm and Trixie repos
+❌ Don’t install NVIDIA .run drivers
+❌ Don’t install CUDA from NVIDIA.com
+❌ Don’t use Ubuntu PPAs
+❌ Don’t use random DKMS builds
+❌ Don’t use Python apt libs instead of venv
+
+------------------------------------------------------------
+11. SYSTEM READINESS CHECKLIST
+------------------------------------------------------------
+✔ sources.list = pure Trixie  
+✔ non-free-firmware enabled  
+✔ NVIDIA driver installed  
+✔ CUDA working  
+✔ PyTorch GPU visible  
+✔ Firmware packages installed  
+✔ venv created  
+✔ No Bookworm contamination  
+✔ Machine boots cleanly  
+
+------------------------------------------------------------
+END OF DEBIAN TRIXIE SETUP (FULL EXPANDED)
+------------------------------------------------------------
