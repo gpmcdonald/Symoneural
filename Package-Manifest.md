@@ -30,6 +30,7 @@ Generated from the actual package tree.
 - `Security-Threat-Model.md`
 - `Software-Specification.md`
 - `Source-Dependencies.md`
+- `Stage-0-Recipe-Classification.md`
 - `SyMoNSaysLLC.md`
 - `SyMoNeuRaL.md`
 - `System-BOM.md`

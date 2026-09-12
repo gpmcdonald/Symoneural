@@ -21,16 +21,18 @@ meta-symoneural/
 
 | Recipe | Stage | State |
 |---|---|---|
-| `ninja_1.13.2.bb` | 0.2 | DRAFT — never parsed, fetched or built |
-| `libffi_3.8.0.bb` | 0.9E | DRAFT — never parsed, fetched or built |
+| `ninja_1.13.2.bb.withheld` | 0.2 | WITHHELD — baseline provides ninja 1.11.1 |
+| `libffi_3.8.0.bb.withheld` | 0.9E | WITHHELD — baseline provides libffi 3.4.6 |
 
-Both were written in a container, which cannot run BitBake and whose results
-would not count if it could. They are reviewed and executed on the reference
-machine. See `../Acquisition-Policy.md`.
+The layer currently ships **no active recipes**, which is the correct state.
+Both drafts duplicate a recipe the pinned Scarthgap baseline already maintains,
+and neither records a reason for the version delta. They are renamed
+`.withheld` so `BBFILES` does not pick them up. Resolve their rows in
+`../Stage-0-Recipe-Classification.md` first: accept the baseline and delete the
+file, or record the reason and restore the `.bb` extension.
 
-`conf/layer.conf` will not parse until `LAYERSERIES_COMPAT_symoneural` is set.
-That is deliberate: it is decided by the Poky revision selection, and a layer
-parsing against an unknown series is not pinned.
+Baseline: Poky `bb98354685781296e3b3737e7762412100f359c2`, Yocto 5.0.19,
+Scarthgap LTS. `LAYERSERIES_COMPAT_symoneural` is set to `scarthgap`.
 
 ## Why two checksums
 

@@ -1,3 +1,18 @@
+# *** WITHHELD — DO NOT PARSE OR BUILD ***
+#
+# Pinned Scarthgap OE-Core already provides libffi_3.4.6.bb. This recipe exists only
+# because libffi 3.8.0 was selected in config/source-locks.tsv row 0.9E before the
+# Poky baseline was pinned, and no reason for the version delta is recorded.
+#
+# Under the no-duplicate-recipes rule an override exists where we deliberately
+# require a different source, revision, configuration, patch set or policy. A
+# newer version number is not by itself such a requirement.
+#
+# Renamed to .withheld so BBFILES does not pick it up. Resolve the row in
+# Stage-0-Recipe-Classification.md first:
+#   accept the baseline  -> delete this file
+#   keep the override    -> record the reason, then restore the .bb extension
+#
 # Stage 0.9E — libffi
 #
 # STATUS: DRAFT. Written in a container; never parsed, fetched or built.

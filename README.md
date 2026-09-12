@@ -10,6 +10,7 @@
 ## Architecture
 
 - `Acquisition-Policy.md`
+- `Stage-0-Recipe-Classification.md`
 
 - `SyMoNeuRaL.md`
 - `System-Overview.md`
