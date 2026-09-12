@@ -1,0 +1,32 @@
+Id	Class	Question	Why	NextStep	Owner	Priority	Answer	AnsweredOn
+A1	owner-only	Miner GPU arm: on or off	miner.env exists at 0600 with the enable flags unset; off may be intentional or forgotten	Say which, in one line, and record it	Garrett	normal	PENDING	
+A2	owner-only	Miner ASIC arm: on or off	pyasic installed, surface reports offline; whether the rigs exist on the network is not known to anyone else	Say which, and record it	Garrett	normal	PENDING	
+A3	owner-only	Voice: on or off	Engine built, weights present, rebuilds byte-identically, config-gated off, no page; carried as an unknown in every report	Say which, and record it	Garrett	normal	PENDING	
+A4	owner-only	Is the first-party Reinforce CUDA engine live	cupy is absent everywhere and the import now waives rather than dying	Decide whether that engine is a real path	Garrett	normal	PENDING	
+A5	owner-only	Is symoneural-audit finished	Tracked, first-party, has a ratchet; nobody knows if it is done	Declare done or name what is left	Garrett	normal	PENDING	
+A6	owner-only	Keep or drop symoneural-adaptive-fabric	Its README says there is no code here yet	Keep or drop	Garrett	normal	PENDING	
+A7	owner-only	Does symoneural-miner-core become real	First-party miner from public spec, incomplete, carries ALGORITHM-GAP.md	Keep or drop	Garrett	normal	PENDING	
+A8	owner-only	Which surface is the coder entry point	symoneural-code carries both the CLI and the importer	Name one	Garrett	normal	PENDING	
+A9	owner-only	Is the desktop client alive or archived	A Tauri app in the tree, last touched months ago	Alive or archived	Garrett	normal	PENDING	
+A10	owner-only	Is Bento a live deployment path	deploy/bento/.venv holds 69 locked dists that match, and nothing in RUNTIMES.tsv points at it	Yes or no	Garrett	normal	PENDING	
+A11	owner-only	What happens to backend/vendor	Standing rule is do not modify; nothing imports it; never classified	Keep, classify, or delete	Garrett	normal	PENDING	
+A12	owner-only	What is success	There is no stated target. Honest about degradation is a principle, not a threshold, and monitoring cannot be built without one	One sentence: what must be true for this to be working	Garrett	first	PENDING	
+B1	unmeasured	Is /home a single drive	No RAID appears anywhere; one filesystem holds the models, the engines and the repo	lsblk; cat /proc/mdstat; zpool status	Garrett	first	PENDING	
+B2	unmeasured	Can anything be read back from the offsite drive	/mnt/gdrive has thrown Input/output error on ls while stat succeeded	Pull one known file down and checksum it	Garrett	first	PENDING	
+B3	unmeasured	Are the converted models reproducible	PROVENANCE.json records sha256 and upstream revision, so in principle yes; nobody has re-run a conversion and compared	Re-convert the smallest draft model and diff the digest	Garrett	normal	PENDING	
+B4	unmeasured	What is the recovery time	Never estimated, and B1 to B3 suggest unknown and long	Time a restore into a VM	Garrett	normal	PENDING	
+B5	unmeasured	Which mechanism holds the TLS certificate	certbot, certbot-apache and acme are installed, and Caddy does its own ACME; a renewal failure is the site down	Establish which one holds the cert and when it expires	Garrett	normal	PENDING	
+B6	unmeasured	Is nvidia-persistenced running	Was loaded failed failed before the last reboot; post-reboot state never checked	systemctl status, then nvidia-smi -q | grep Persistence	Garrett	normal	PENDING	
+B7	unmeasured	What is the disk growth policy	Renders, checkpoints and logs all accumulate with no quota, alert or stated policy	Establish what fills first and at what rate	Garrett	normal	PENDING	
+B8	unmeasured	Is anything rotating the logs	No rotation policy is mentioned anywhere	journalctl --disk-usage; check logrotate	Garrett	normal	PENDING	
+B9	unmeasured	What is the actual concurrency ceiling	Rate limits are published; capacity is unmeasured. capacity-lab exists for exactly this and arrives broken	Fix the missing gpu_guard, then run one scenario	Garrett	normal	PENDING	
+B10	unmeasured	What hashes credentials in accounts	The library is still unnamed, and it is both a licence row and a security row	One grep	Garrett	normal	PENDING	
+B11	unmeasured	What is remix and does it work	In the twelve, reported ready, never tested, never described in any report	Exercise it once and write down what it did	Garrett	normal	PENDING	
+B12	unmeasured	What does the CDN do when the origin is down	Whether it serves stale, errors, or masks an outage changes what monitoring must catch	Read the cache and failover configuration	Garrett	normal	PENDING	
+B13	unmeasured	Is there a git remote	No evidence of one in five days of transcripts, and no evidence is not verified none. It decides whether a secret in history is a local matter or a distributed one	git remote -v on every clone and worktree	Garrett	first	PENDING	
+C1	outside-engineering	Settlement path regulatory posture	Model built, never collecting, licence state none, no contract. Moving value for others raises questions that are a lawyer's	Legal review before it ever collects	Ben	normal	PENDING	
+C2	outside-engineering	Do the served model terms permit public serving	Provenance records licence fields, but nobody has read the terms against public serving specifically, and they vary by model size	Read the actual model terms; engineering may carry the text but must not interpret it	Ben	normal	PENDING	
+C3	outside-engineering	Is rotation sufficient for the secret in git history	Rotate-not-rewrite assumes no remote (B13) and assumes the contents were credentials rather than something worse	Answer B13 first, then decide	Garrett	normal	PENDING	
+P1	parked	Where do the dangling linker configuration entries belong	They were rows for a system record that is being dissolved; they currently belong nowhere	Assign them an owning record	Garrett	normal	PENDING	
+P2	parked	What are the eighteen uncharacterised branches	Two were recovered; the handover-only ones are dead; the rest have not been looked at	Characterise or delete each	Garrett	normal	PENDING	
+P3	parked	Four known test failures	Two trace to storage-migration commits, so possibly stale expectations rather than defects. Neither fixed nor quarantined, and the suite has not been green in 120 commits	Fix or quarantine deliberately; a silently red suite is not a suite	Garrett	normal	PENDING	

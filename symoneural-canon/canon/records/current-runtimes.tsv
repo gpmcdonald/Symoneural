@@ -1,0 +1,10 @@
+Runtime	Status	Successor	Notes
+symoneural-llm	ready	symoneural-llm	Carries chat, remix, coder and dispatchos.
+symoneural-diffuse	ready	PENDING	ADR-005 is open: image generation is a capability today, and whether it becomes a thirteenth symoneural-image namespace is undecided. Mandatory review no later than Stage 7.
+symoneural-ravencalc	ready	symoneural-ravencalc	
+symoneural-project	unknown	PENDING	No rebuild namespace has been named for it.
+symoneural-studio	hand-started	symoneural-studio	Deliberately not auto-started: a third resident tenant at boot would hold VRAM the governor then has to fight for.
+symoneural-live	ready	symoneural-live	Carries live, streamer and guide.
+symoneural-miner	disabled	symoneural-crypto	Both arms disabled. Decisions A1 and A2 decide whether either comes up.
+symoneural-platform	ready	symoneural-api	Carries accounts and controlboard.
+symoneural-listen	config-gated-off	PENDING	Engine built, weights present, rebuilds byte-identically, no page. Decision A3.

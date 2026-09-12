@@ -14,6 +14,19 @@ This repository is structured so you can:
 2. Deploy it on a Debian Trixie server
 3. Extend it with more models, layouts, or services
 
+## The Framework
+
+The architectural idiom this system had already written five times, now named
+and built: **one record, several readers, a test asserting they agree.**
+
+- [`THE-FRAMEWORK.md`](THE-FRAMEWORK.md) — what it is and what it replaces
+- [`symoneural-canon/`](symoneural-canon/) — the library, seven SyMoNeuRaL
+  records, the guards, and the suite
+
+```bash
+cd symoneural-canon && ./symon-canon agree
+```
+
 ## Repo Structure (suggested)
 
 ```text

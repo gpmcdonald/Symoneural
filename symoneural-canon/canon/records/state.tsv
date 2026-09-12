@@ -1,0 +1,8 @@
+Class	PathOrStore	Authoritative	BackedUp	RestoreTested	Sensitive	Owner	Notes
+source-provenance	PENDING	YES	PENDING	PENDING	NO	PENDING	
+models-original	PENDING	PENDING	YES	NO	NO	PENDING	Upstream weights; reacquirable if provenance is complete.
+models-derived	PENDING	PENDING	PENDING	PENDING	NO	PENDING	House-named GGUFs are a conversion run. Decision B3: nobody has re-converted one and compared the digest.
+application-state	PENDING	YES	PENDING	PENDING	PENDING	PENDING	
+secrets	PENDING	YES	YES	PENDING	YES	PENDING	Never record a secret value in this record.
+logs-evidence	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	No rotation policy is recorded anywhere — decision B8.
+offsite-drive	/mnt/gdrive	PENDING	NO	NO	NO	PENDING	Has thrown Input/output error on ls while stat succeeded. Decision B2: a backup nobody has restored from is not a backup.
