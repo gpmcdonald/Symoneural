@@ -1,3 +1,30 @@
+*** NON-AUTHORITATIVE — RESEARCH ONLY ***
+
+This run deviated from the acquisition policy. The sources below were cloned
+directly and ninja was compiled in a disposable container, which is exactly the
+sequence Acquisition-Policy.md now names as not being the Stage 0 process.
+
+Under that policy this file is permanently non-authoritative and is not
+promoted. It is retained because the findings are useful research:
+
+  - the two pinned revisions were confirmed to be the tags they claim to be
+  - the licence checksums are reproducible from any host and are carried
+    forward in meta-symoneural/licences.tsv
+  - the multi-licence and Apache-text findings stand on their own
+
+None of that makes the build evidence valid. Both components are re-acquired
+through their recipes on the reference machine, and that acquisition is the
+evidence. The binary hash below in particular is of no use to anyone.
+
+Superseded by:
+  Acquisition-Policy.md
+  meta-symoneural/recipes-devtools/ninja/ninja_1.13.2.bb
+  meta-symoneural/recipes-devtools/libffi/libffi_3.8.0.bb
+  meta-symoneural/licences.tsv
+  scripts/symo-verify-acquisition.sh
+
+------------------------------------------------------------------------
+
 Stage 0 source-lock verification — partial
 ==========================================
 

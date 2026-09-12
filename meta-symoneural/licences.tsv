@@ -1,0 +1,4 @@
+Component	Stage	Revision	LicenceFile	MD5	SHA256	VerifiedByMethod	VerifiedOn
+ninja	0.2	3441b633c2fe2c494e958780ba0f4227b1327634	COPYING	a81586a64ad4e476c791cda7e2f2c52e	eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea	git checkout of recorded SRCREV; md5sum/sha256sum of licence file	2026-09-12
+libffi	0.9E	12ffd1f9dc56fcea79d2f742f424301ae668d663	LICENSE	5e9a8df556846bb3d1edec0d968a2311	17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c	git checkout of recorded SRCREV; md5sum/sha256sum of licence file	2026-09-12
+libffi	0.9E	12ffd1f9dc56fcea79d2f742f424301ae668d663	LICENSE-BUILDTOOLS	631bc8750a749106cf625001c1d6efb0	e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94	git checkout of recorded SRCREV; md5sum/sha256sum of licence file	2026-09-12

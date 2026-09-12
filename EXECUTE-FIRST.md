@@ -54,7 +54,18 @@ This runs only a local standard-library mock control plane and CLI test. It does
 
 This reports unresolved source locks and other blockers without changing the machine.
 
-## 6. Work Stage 0 From The Workflow READMEs
+## 6. Read The Acquisition Policy Before Any Source Work
+
+```text
+Acquisition-Policy.md
+```
+
+There is one acquisition path. BitBake fetches every upstream into
+`~/ai-platform/downloads` on the reference machine. A source cloned or compiled
+anywhere else is research, is marked `NON-AUTHORITATIVE`, and is never promoted
+into the build — including when it built cleanly.
+
+## 7. Work Stage 0 From The Workflow READMEs
 
 Start with:
 

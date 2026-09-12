@@ -9,6 +9,8 @@
 
 ## Architecture
 
+- `Acquisition-Policy.md`
+
 - `SyMoNeuRaL.md`
 - `System-Overview.md`
 - `Runtime-Registry.md`

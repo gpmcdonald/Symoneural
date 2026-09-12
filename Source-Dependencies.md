@@ -10,6 +10,39 @@ A source entry is not automatically an approved SyMoNeuRaL dependency.
 
 Before acceptance, the exact revision, license, license files, build requirements, and reason for inclusion must be verified and recorded in the System BOM.
 
+Acquisition is not per-component. Every source listed here enters the build
+through a `meta-symoneural` recipe, fetched by BitBake into
+`~/ai-platform/downloads` on the reference machine. See `Acquisition-Policy.md`.
+
+## Why Each Runtime Pulls What It Pulls
+
+An upstream is a dependency of a runtime. It is never the runtime.
+
+```text
+llama.cpp
+vLLM                    dependencies /
+PyTorch      ────────►  capabilities   ────────►  symoneural-llm
+                                                  (SyMoNeuRaL-owned)
+```
+
+not `llama.cpp = symoneural-llm`. The same principle applies to every row below:
+the named upstreams are what the owned runtime is built *on*, not what it *is*.
+
+| SyMoNeuRaL runtime | Primary upstream sources | Benefit to SyMoNeuRaL |
+|---|---|---|
+| `symoneural-cli` | MCP Python SDK; provider SDKs as individually approved | Standardized tool/model/API connectivity for the owned CLI without embedding proprietary vendor tooling |
+| `symoneural-api` | FastAPI, Pydantic, HTTPX, MCP SDK, Starlette/ASGI server | The central request router, schema validation, streaming, tools/MCP, jobs/events, health and capability contracts |
+| `symoneural-web` | Cloudflare `workerd`; selected Workers tooling later | A programmable public/edge ingress layer while the local platform stays independent of any one edge provider |
+| `symoneural-llm` | PyTorch/libtorch, GGML, llama.cpp, vLLM, Hugging Face Hub, llm-compressor | Local GPU model loading, inference, streaming, quantization and multiple backends behind one owned adapter |
+| `symoneural-ravencalc` | NumPy, SymPy | Deterministic numerical, symbolic, calculus and engineering computation, independent of probabilistic LLM output |
+| `symoneural-crypto` | Stratum V2 specification/reference implementation; vendor SDKs later if approved | An owned generic mining protocol and control layer before any miner-specific dependency is introduced |
+| `symoneural-streamer` | HLS.js; browser HTML5 Media/MSE APIs | Browser-native HLS/IPTV playback without making libVLC a core dependency |
+| `symoneural-remix` | librespot plus selected permissive audio/DSP libraries | Audio acquisition, processing and service integration with generic DSP kept owned and separable |
+| `symoneural-studio` | Next.js, React, XYFlow, shadcn/ui, Monaco, MCP, DeepSeek Harness candidate | The visual node/agent/workflow environment without GPL ComfyUI as the proprietary execution core |
+| `symoneural-adaptive-fabric` | Owned routing plus evaluated permissive distributed components | Future multi-node routing, state coordination and failover, after single-node semantics are proven |
+| `symoneural-live` | GStreamer core/plugins; selected codecs; NVENC/NVDEC later | Capture, processing, encoding and live routing on a software-first testable pipeline rather than an embedded OBS |
+| `symoneural-tune` | NVIDIA open GPU kernel modules, NVIDIA Container Toolkit, NVML/CUDA user-space SDKs | GPU discovery, telemetry, containers and later measured tuning, while retaining a stock-driver baseline |
+
 ## Candidate Record Template
 
 ```md

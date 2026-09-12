@@ -9,6 +9,7 @@ Generated from the actual package tree.
 
 ## Files
 
+- `Acquisition-Policy.md`
 - `Architecture-Decisions.md`
 - `Automation-Blueprint.md`
 - `Build-Stages.md`
