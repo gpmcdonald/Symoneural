@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Run the canon command without installing anything.
+#
+#   ./symon-canon agree
+#
+# Standard library only, so this works on any host with python3 >= 3.11 and
+# needs no virtual environment, no network, and no build step.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec env PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" \
+    python3 -m symon_canon.cli --canon "$here/canon" "$@"

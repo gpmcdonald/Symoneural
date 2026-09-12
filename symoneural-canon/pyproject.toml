@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symon-canon"
+version = "0.1.0"
+description = "One record. Several readers. A test asserting they agree."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+symon-canon = "symon_canon.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
