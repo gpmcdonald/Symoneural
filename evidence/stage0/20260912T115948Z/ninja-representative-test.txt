@@ -1,0 +1,19 @@
+Representative test — selected ninja binary executes a hand-written build.ninja
+
+$ cat build.ninja
+rule cc
+  command = cc -c $in -o $out
+rule link
+  command = cc $in -o $out
+build hello.o: cc hello.c
+build hello: link hello.o
+default hello
+
+$ ../ninja-probe/ninja -v
+[1/2] cc -c hello.c -o hello.o
+[2/2] cc hello.o -o hello
+
+$ ./hello
+stage0 ninja ok
+
+RESULT: PASS

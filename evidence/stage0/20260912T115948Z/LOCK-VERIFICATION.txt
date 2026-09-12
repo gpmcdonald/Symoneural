@@ -1,0 +1,159 @@
+Stage 0 source-lock verification — partial
+==========================================
+
+Host:   ephemeral cloud container, Ubuntu 24.04.4, gcc 13.3.0, no GPU.
+        NOT the reference machine. See evidence/current-system/*/CAPTURE-HOST.txt.
+
+Scope:  two of twenty-one Stage 0 rows could be verified from here. The
+        limiting factor is network policy, not effort. See REACHABILITY below.
+
+Nothing below is guessed. Every digest was computed from bytes fetched at the
+revision the record already pins. No row of config/source-locks.tsv has been
+edited; proposed cell values are listed for the record owner to accept.
+
+
+0.2  Ninja 1.13.2                                                    VERIFIED
+------------------------------------------------------------------
+  CanonicalSource   https://github.com/ninja-build/ninja      (as recorded)
+  CommitOrTag       3441b633c2fe2c494e958780ba0f4227b1327634  (as recorded)
+  Commit resolves   tag v1.13.2, authored 2025-11-20
+                    -> the pinned commit IS the recorded version. Confirmed,
+                       not assumed.
+  License           Apache-2.0                                (as recorded)
+  Licence file      COPYING
+  LicenseChecksum   eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea
+                    sha256 of COPYING at that commit.   MEASURED, was PENDING.
+
+  Build             python3 configure.py --bootstrap    rc=0, 36/36 targets
+                    ninja-bootstrap-build.log
+  Binary            ./ninja --version -> 1.13.2
+                    -> version output matches the recorded version. This is
+                       the check the workflow calls source/path contamination
+                       if it fails.
+  Binary sha256     afbf515af45914a1928cca59ea28da7b182907b3160a6da91961fa700d07fb3f
+                    Recorded for completeness only. A binary built on the wrong
+                    host is not reference-machine evidence.
+
+  Representative test                                                     PASS
+                    Hand-written build.ninja, two edges (cc, link), executed
+                    by the freshly built binary; the linked program ran.
+                    ninja-representative-test.txt
+
+  Hold point        NOT MET. The 0.1-0.8 hold point requires CMake to generate
+                    a Ninja build consumed by the selected Ninja binary.
+                    Controlled CMake is Stage 0.1 and is unreachable from here,
+                    so the CMake->Ninja leg was not exercised.
+
+  Note              ninja's COPYING reads "Version 2.0, January 2010". The
+                    canonical Apache-2.0 text reads January 2004. This is what
+                    upstream ships at this commit; the checksum above is of the
+                    bytes as shipped. Flagged because a licence-text comparison
+                    against canonical Apache-2.0 will not match byte-for-byte,
+                    and the workflow treats a licence checksum mismatch as a
+                    stop condition.
+
+
+0.9E libffi 3.8.0                                                    VERIFIED
+------------------------------------------------------------------
+  CanonicalSource   https://github.com/libffi/libffi          (as recorded)
+  CommitOrTag       12ffd1f9dc56fcea79d2f742f424301ae668d663  (as recorded)
+  Commit resolves   tag v3.8.0, authored 2026-08-08
+                    -> pinned commit IS the recorded version. Confirmed.
+  License           MIT                                       (as recorded)
+  Licence file      LICENSE
+  LicenseChecksum   17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c
+                    sha256 of LICENSE at that commit.   MEASURED, was PENDING.
+
+  Not built         libffi needs the controlled autotools chain (0.4-0.7),
+                    which is unreachable from here.
+
+  RECORD DEFECT     libffi ships two licence files at this commit:
+                      LICENSE              the libffi licence
+                      LICENSE-BUILDTOOLS   covers bundled build tooling
+                    config/source-locks.tsv has one LicenseChecksum column and
+                    cannot express this. Several other Stage 0 components are
+                    multi-licence in the same way; 0.9D XZ/liblzma is already
+                    noted in the record as "Multi-license / file-package license
+                    map required". The column needs to become a reference to a
+                    per-component licence manifest, or this class of component
+                    cannot be frozen honestly. This is a record-shape decision
+                    for the owner, not something to paper over with one hash.
+
+
+REACHABILITY — why the other nineteen rows could not be verified
+-----------------------------------------------------------------
+The environment's egress policy allows git over HTTPS to public repositories,
+and package indexes (pypi, npm, crates). It denies ordinary HTTPS to release
+archive hosts. Measured, this run:
+
+  git clone https://github.com/...            WORKS
+  https://cmake.org/files/                    403 at the gateway
+  https://ftp.gnu.org/gnu/make/               403
+  https://zlib.net/                           403
+  https://www.openssl.org/source/             403
+  https://www.sqlite.org/                     403
+  https://invisible-island.net/ncurses/       403
+  https://tukaani.org/xz/                     403
+
+Consequence: only components whose CanonicalSource is already a git repository
+AND whose CommitOrTag is already pinned can be verified here. That is exactly
+two rows — 0.2 and 0.9E, both done above.
+
+Rows blocked by network policy (canonical source is a release archive):
+  0.1 CMake, 0.3 GNU Make, 0.4 GNU M4, 0.5 GNU Autoconf, 0.6 GNU Automake,
+  0.7 GNU Libtool, 0.9A OpenSSL, 0.9B zlib, 0.9C bzip2, 0.9D XZ/liblzma,
+  0.9G ncurses, 0.9H libedit, 0.10 CPython
+
+  Substituting a git mirror for a recorded archive source is a source-policy
+  change, not a workaround. The workflow is explicit: use an approved upstream
+  mirror only if documented, and never substitute an unrecorded version. No
+  mirror was used.
+
+Rows blocked by an undecided release — OWNER DECISION, not fetchable
+  0.8  pkgconf   Status Candidate, CommitOrTag PENDING
+  0.9F SQLite    Version TBD
+  0.9I Expat     Version TBD
+  0.9J zstd      Version TBD, marked Optional — include or drop
+  0.11 Meson     Version TBD, blocked behind controlled CPython
+
+  Choosing the exact release is a selection, and Governance.md places
+  build and source-policy decisions with the technical authority. Not chosen
+  here.
+
+Row that is not fetchable by nature
+  0.0  Host compiler/linker/libc. This is the ADR-006 boundary and is a
+       property of the reference machine. The capture in
+       evidence/host-toolchain/ recorded this container instead and is
+       explicitly void for this purpose.
+
+
+WHAT THIS RUN DEMONSTRATES
+--------------------------
+The long-hand method works: pinned revision -> fetched -> version confirmed
+against the pin -> licence hashed -> built -> binary version cross-checked ->
+representative test executed -> evidence preserved.
+
+It was carried out on one component, on the wrong host, with one of its two
+hold-point legs unexercised. That is the honest size of it.
+
+
+PROPOSED RECORD EDITS — NOT APPLIED
+-----------------------------------
+config/source-locks.tsv, if the owner accepts the measurements above:
+
+  row 0.2   LicenseChecksum  PENDING -> eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea
+            VerifiedByMethod PENDING -> git checkout of recorded SRCREV; sha256sum COPYING
+            VerifiedOn       PENDING -> 2026-09-12
+
+  row 0.9E  LicenseChecksum  PENDING -> 17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c
+            VerifiedByMethod GitHub upstream review -> git checkout of recorded SRCREV; sha256sum LICENSE
+            VerifiedOn       2026-09-12 (already set)
+
+  The SHA256 column is left PENDING for both. It is specified for a release
+  archive digest, and neither component was taken from an archive. Writing a
+  git commit id into a column named SHA256, or hashing a tarball this run never
+  fetched, would both be fabrication. Whether git-sourced components record an
+  archive digest at all is a record-shape decision for the owner.
+
+  Neither row becomes Frozen on this basis. Both still lack an archive digest,
+  and 0.2 still lacks its CMake->Ninja hold-point leg.

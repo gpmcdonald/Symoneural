@@ -1,0 +1,64 @@
+bootstrapping ninja...
+warning: A compatible version of re2c (>= 0.15.3) was not found; changes to src/*.in.cc will not affect your build.
+In file included from [01m[K/usr/include/stdio.h:980[m[K,
+                 from [01m[K/usr/include/c++/13/cstdio:42[m[K,
+                 from [01m[K/usr/include/c++/13/ext/string_conversions.h:45[m[K,
+                 from [01m[K/usr/include/c++/13/bits/basic_string.h:4109[m[K,
+                 from [01m[K/usr/include/c++/13/string:54[m[K,
+                 from [01m[K./src/deps_log.h:18[m[K,
+                 from [01m[K./src/deps_log.cc:15[m[K:
+In function ‘[01m[Ksize_t[01;32m[K fread[m[K(void*, size_t, size_t, FILE*)[m[K’,
+    inlined from ‘[01m[KLoadStatus DepsLog::[01;32m[KLoad[m[K(const std::string&, State*, std::string*)[m[K’ at [01m[K./src/deps_log.cc:202:39[m[K:
+[01m[K/usr/include/x86_64-linux-gnu/bits/stdio2.h:214:29:[m[K [01;35m[Kwarning: [m[Kcall to ‘[01m[K__fread_chk_warn[m[K’ declared with attribute warning: fread called with bigger size * nmemb than length of destination buffer [[01;35m[K-Wattribute-warning[m[K]
+  214 |     return [01;35m[K__fread_chk_warn (__ptr, sz, __size, __n, __stream)[m[K;
+      |            [01;35m[K~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+wrote build.ninja.
+bootstrap complete.  rebuilding...
+[1/36] INLINE build/browse_py.h
+[2/36] CXX build/browse.o
+[3/36] CXX build/depfile_parser.o
+[4/36] CXX build/lexer.o
+[5/36] CXX build/clparser.o
+[6/36] CXX build/clean.o
+[7/36] CXX build/debug_flags.o
+[8/36] CXX build/disk_interface.o
+[9/36] CXX build/build_log.o
+[10/36] CXX build/edit_distance.o
+[11/36] CXX build/elide_middle.o
+[12/36] CXX build/deps_log.o
+In file included from /usr/include/stdio.h:980,
+                 from /usr/include/c++/13/cstdio:42,
+                 from /usr/include/c++/13/ext/string_conversions.h:45,
+                 from /usr/include/c++/13/bits/basic_string.h:4109,
+                 from /usr/include/c++/13/string:54,
+                 from src/deps_log.h:18,
+                 from src/deps_log.cc:15:
+In function ‘size_t fread(void*, size_t, size_t, FILE*)’,
+    inlined from ‘LoadStatus DepsLog::Load(const std::string&, State*, std::string*)’ at src/deps_log.cc:202:39:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:214:29: warning: call to ‘__fread_chk_warn’ declared with attribute warning: fread called with bigger size * nmemb than length of destination buffer [-Wattribute-warning]
+  214 |     return __fread_chk_warn (__ptr, sz, __size, __n, __stream);
+      |            ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[13/36] CXX build/dyndep.o
+[14/36] CXX build/graphviz.o
+[15/36] CXX build/eval_env.o
+[16/36] CXX build/build.o
+[17/36] CXX build/line_printer.o
+[18/36] CXX build/json.o
+[19/36] CXX build/jobserver.o
+[20/36] CXX build/dyndep_parser.o
+[21/36] CXX build/parser.o
+[22/36] CXX build/metrics.o
+[23/36] CXX build/graph.o
+[24/36] CXX build/string_piece_util.o
+[25/36] CXX build/real_command_runner.o
+[26/36] CXX build/version.o
+[27/36] CXX build/missing_deps.o
+[28/36] CXX build/manifest_parser.o
+[29/36] CXX build/jobserver-posix.o
+[30/36] CXX build/status_printer.o
+[31/36] CXX build/subprocess-posix.o
+[32/36] CXX build/state.o
+[33/36] CXX build/util.o
+[34/36] AR build/libninja.a
+[35/36] CXX build/ninja.o
+[36/36] LINK ninja
