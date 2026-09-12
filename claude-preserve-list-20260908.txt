@@ -1,0 +1,71 @@
+# CLAUDE PRESERVE LIST — never remove these, 2026-09-08
+#
+# This list OVERRIDES the purge allowlist. If a path appears on both, preserve wins.
+# Read this before acting on /home/google/claude-purge-allowlist-20260908.txt.
+
+# ---- 1. The verified pre-migration backup — THE RECOVERY PATH ------------------------
+# 11 GB, 83,628 entries, unzip -t clean, staged manifest verified, external sidecar
+# verified. sha256 060b5de9cfbacb289feabb579cfd75dd33168e5a0c8f3a6df49abe48f70e2443.
+# Everything on the purge allowlist is recoverable from this and from nothing else.
+# Its staging tree contains 109 nested .claude directories; that is the point of it.
+/home/google/Symoneural/.private/claude-backups/20260908-035459/staging
+/home/google/Symoneural/.private/claude-backups/20260908-035459/claude-backup-20260908-035459.zip
+/home/google/Symoneural/.private/claude-backups/20260908-035459/claude-backup-20260908-035459.zip.sha256
+#   MOVED 2026-09-08 on the owner's explicit override, which supersedes the
+#   earlier 'must remain at /home/google' instruction. The unpacked tree became
+#   .../staging. Verified across the move: ZIP sha256 060b5de9...e2443 UNCHANGED,
+#   unzip -t clean before and after, sidecar rewritten to the new filename and
+#   re-verified with sha256sum -c, 12,647 dirs set 0700 and 68,123 files set
+#   0600, old top-level paths confirmed ABSENT, whole tree gitignored by
+#   /.private/. The bytes never moved: .private already held the same inode by
+#   hard link, so the 'move' was an unlink of the old name.
+
+# ---- 2. The final post-exit backup — DOES NOT EXIST YET ------------------------------
+# The finalizer creates it after Claude has exited. Both the archive AND its external
+# checksum must be preserved; a ZIP whose sidecar was deleted cannot be shown to be intact.
+# Pattern: /home/google/claude-final-backup-<YYYYmmdd-HHMMSS>{,.zip,.zip.sha256}
+# Add the literal paths here once it has run.
+
+# ---- 3. The earlier archive, superseded but retained ---------------------------------
+# 4.8 GB, superseded by section 1. Kept because the task said not to delete it.
+/home/google/claudebackup.zip
+
+# ---- 4. The retirement tooling and its records ---------------------------------------
+/home/google/claude-retirement-finalize-20260908-050000.sh
+/home/google/claude-purge-allowlist-20260908.txt
+/home/google/claude-preserve-list-20260908.txt
+/home/google/claude-system-inventory-20260908-034644.txt
+/home/google/.claude/scratch/session-0d019856/MIGRATION-MANIFEST-APPLIED.tsv
+# NOTE: the manifest above lives under ~/.claude, which IS on the purge allowlist.
+#       Copy it somewhere outside ~/.claude before purging, or you lose the ledger.
+
+# ---- 5. The project, and the transfer front door -------------------------------------
+/home/google/Symoneural
+/home/google/Desktop/garrettmemoryrequest.md
+
+# ---- 6. The saved transcript and the prior memory note -------------------------------
+/home/google/claudelastrun.md
+/home/google/.codex/memories/extensions/ad_hoc/notes/20260908T042250-0400-claude-to-codex-transfer.md
+
+# ---- 7. Third-party .claude directories — not yours to purge -------------------------
+# 80 directories belonging to other people's repositories under Symoneural/external/,
+# Symoneural/backend/vendor/ and SyMoNeuRaL-Projects/. external/ is read-only by your own
+# standing rule. Enumerating all 80 here would be noise; the rule is the boundary:
+/home/google/Symoneural/external
+/home/google/Symoneural/backend/vendor
+/home/google/SyMoNeuRaL-Projects
+
+# ---- 8. Evidence trees --------------------------------------------------------------
+# 17 .claude directories live inside never-deployed build evidence and the 2026-09-02
+# boundary-debate evidence. Deleting them alters the evidence they exist to be.
+/home/google/Symoneural/archive/build-20260902-src
+/home/google/Symoneural/archive/build-20260902-src-b
+/home/google/Symoneural/review
+
+# ---- 9. A trap worth naming ----------------------------------------------------------
+# /home/google/Symoneural/.claude contains a GIT WORKTREE:
+#   .claude/worktrees/authority-plane-plan  ->  branch worktree-authority-plane-plan
+#                                               at 596c1a0a
+# `rm -rf` on that directory leaves the repository with a registered worktree whose path
+# is gone. Run `git -C /home/google/Symoneural worktree remove` (or `prune`) FIRST, or
+# `git worktree list` will report a broken entry afterwards.

@@ -1,0 +1,89 @@
+# CLAUDE PURGE ALLOWLIST — literal paths, 2026-09-08
+#
+# INFORMATION ONLY. Nothing reads this file and acts on it. No script in this work
+# removes a Claude file. This is a list for the owner to act on deliberately, AFTER the
+# post-exit finalizer reports CLAUDE_FINAL_BACKUP_READY=YES.
+#
+# Read /home/google/claude-preserve-list-20260908.txt FIRST. If a path appears on both,
+# the preserve list wins.
+#
+# Every line below is an exact path, one per line, no globs and no wildcards. A recursive
+# name search is not a deletion command -- this repository has a rule about that and it is
+# the reason this file enumerates instead of matching.
+
+# ---- 1. Claude Code user state -------------------------------------------------------
+# 5.3 GB. Sessions, 194 transcripts, 3 memory files, plugins, and 4.9 GB of job cache.
+# CONTAINS CREDENTIALS. Fully inside the verified pre-migration backup.
+/home/google/.claude
+
+# ---- 2. Claude Code configuration ----------------------------------------------------
+# CONTAINS AUTHENTICATION STATE. All inside the verified backup.
+/home/google/.claude.json
+/home/google/.claude.json.backup
+/home/google/.claude.json.tmp.62234.b6698aa7007d
+
+# ---- 3. Claude Code installation -----------------------------------------------------
+# The launcher is a SYMLINK; remove the link, not its target's directory, first.
+# 911 MB of vendor ELF. A reinstall replaces all of it. Version identity and SHA-256 are
+# recorded in the backup's metadata/installations.txt.
+/home/google/.local/bin/claude
+/home/google/.local/share/claude/versions/2.1.228
+/home/google/.local/share/claude/versions/2.1.231
+/home/google/.local/share/claude/versions/2.1.236
+/home/google/.local/share/claude/versions
+/home/google/.local/share/claude
+
+# ---- 4. Claude Desktop — A SEPARATE DECISION -----------------------------------------
+# 14 GB. This is a DIFFERENT product from Claude Code. Remove it only if you are also
+# retiring the desktop application. Its unique state (local-agent-mode-sessions, logs,
+# Preferences, Local Storage) is in the verified backup; its 12 GB of vm_bundles and
+# ~1.2 GB of Chromium caches were deliberately excluded as regenerable.
+/home/google/.config/Claude
+
+# ---- 5. The retired repository authority directory ------------------------------------
+# UNTRACKED from git at 7f1a6d2a; the rules now live in
+# Symoneural/docs/authority/PROJECT-AUTHORITY.md and Symoneural/docs/HANDOFF.md.
+# Physically retained ONLY so the post-exit finalizer can archive it. Remove it after
+# that backup verifies, not before. It contains a git worktree -- see the preserve list.
+/home/google/Symoneural/.claude
+
+# ---- 6. This session's own transient scratch -----------------------------------------
+# Working files this session wrote under the user state directory. Already covered by
+# line 1; listed separately because it is the only part that is unambiguously disposable.
+/home/google/.claude/scratch
+
+# ======================================================================================
+# NOT ON THIS LIST, DELIBERATELY. Each has a reason.
+# ======================================================================================
+#
+# 80 third-party project .claude directories under
+#   Symoneural/external/, Symoneural/backend/vendor/ and SyMoNeuRaL-Projects/.
+#   These belong to OTHER PEOPLE'S repositories -- NVIDIA, Anthropic samples, chromium,
+#   cockroach, react, playwright and others. They are not yours to purge, external/ is
+#   read-only by your own standing rule, and any re-fetch restores them.
+#
+# 17 .claude directories under Symoneural/archive/ and
+#   Symoneural/review/. These are inside never-deployed build evidence and boundary-debate
+#   evidence. Deleting them alters the evidence.
+#
+# 109 .claude directories inside
+#   /home/google/Symoneural/.private/claude-backups/20260908-035459/staging/rootfs/. That is the VERIFIED PRE-MIGRATION BACKUP.
+#   Removing anything from it destroys the recovery path. It is on the preserve list.
+#
+# Both backup ZIPs, their checksums, and the final backup the finalizer will create.
+#   See the preserve list.
+#
+# 4 further .claude directories are nested INSIDE paths already listed above -- one under
+#   ~/.claude/jobs/ and three under ~/.config/Claude/local-agent-mode-sessions/. They are
+#   COVERED_BY_PARENT, not omitted. Removing a listed parent removes them; they are not
+#   separately actionable and are recorded here so the count reconciles.
+#
+# RECONCILIATION: 213 .claude directories exist under /home/google.
+#   1   Claude Code user state          -> listed (line 1)
+#   2   retired repository authority    -> listed (section 5); one is a git worktree
+#   4   nested inside a listed parent   -> covered
+#   17  archived / review evidence      -> NOT listed, deleting alters evidence
+#   80  third-party projects            -> NOT listed, other people's repositories
+#   109 inside the verified backup      -> NOT listed, on the preserve list
+#   ---
+#   213 total, every one accounted for.
