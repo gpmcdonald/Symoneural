@@ -1,0 +1,21 @@
+Application	Runtime	Parent	Status	Notes
+chat	symoneural-llm		ready	
+remix	symoneural-llm		ready	In the twelve and reported ready, with no weights of its own and a symoneural_dj sub-app. Never tested, never described — decision B11.
+coder	symoneural-llm		PENDING	Decision A8: which surface is the coder-rotation entry point is undecided.
+dispatchos	symoneural-llm		PENDING	
+image	symoneural-diffuse		ready	Separate governor lease from sigils.
+sigils	symoneural-diffuse		ready	Separate governor lease from image.
+ravencalc	symoneural-ravencalc		ready	
+project	symoneural-project		PENDING	
+studio	symoneural-studio		hand-started	ComfyUI fork; not started at boot by design.
+train	symoneural-studio		PENDING	Training bay; an adapter from it is loaded in the live chat engine.
+exp	symoneural-studio		PENDING	Recorded as 'Exp' in the source graph.
+live	symoneural-live		ready	Recorded as 'Live' in the source graph.
+streamer	symoneural-live		ready	Recorded as 'Streamer' in the source graph.
+guide	symoneural-live	streamer	ready	Recorded as 'Guide', a child of Streamer.
+miner	symoneural-miner		disabled	Both arms off; owner has not decided.
+gpuminer	symoneural-miner	PENDING	disabled	The source graph gives its parent as 'Here', which is not an application. Not silently corrected to 'miner'; the parent is recorded as unknown until the owner says.
+asicminer	symoneural-miner	miner	disabled	pyasic installed, surface reports offline. Whether the rigs exist on the network is decision A2.
+accounts	symoneural-platform		PENDING	Credential hashing library still unnamed — decision B10, which is both a licence row and a security row.
+controlboard	symoneural-platform		PENDING	
+voice	symoneural-listen		config-gated-off	Decision A3.
