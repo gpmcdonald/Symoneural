@@ -1,0 +1,7 @@
+Class	PathOrStore	Authoritative	BackedUp	RestoreTested	Sensitive	Owner	Notes
+source/provenance	PENDING	YES	PENDING	PENDING	NO	PENDING	
+models-original	PENDING	PENDING	PENDING	PENDING	NO	PENDING	
+models-derived	PENDING	PENDING	PENDING	PENDING	NO	PENDING	
+application-state	PENDING	YES	PENDING	PENDING	PENDING	PENDING	
+secrets	PENDING	YES	YES	PENDING	YES	PENDING	never record secret values here
+logs-evidence	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING

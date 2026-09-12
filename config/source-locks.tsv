@@ -1,0 +1,22 @@
+Stage	Component	Version	Status	CanonicalSource	CommitOrTag	SHA256	License	LicenseChecksum	VerifiedByMethod	VerifiedOn	Notes
+0.0	Host compiler/linker/libc	HOST	Host boundary	Debian host	PENDING	PENDING	Debian package licenses	PENDING	PENDING	PENDING	Stage 0.0 capture
+0.1	CMake	4.4.3	Selected	CMake canonical	PENDING	PENDING	BSD-style	PENDING	PENDING	PENDING	recheck current/stable status at freeze
+0.2	Ninja	1.13.2	Selected	https://github.com/ninja-build/ninja	3441b633c2fe2c494e958780ba0f4227b1327634	PENDING	Apache-2.0	PENDING	PENDING	PENDING	local source/license/build evidence required
+0.3	GNU Make	4.4.1	Selected	GNU canonical	PENDING	PENDING	GPL-3.0-or-later	PENDING	PENDING	PENDING	exact source record pending
+0.4	GNU M4	1.4.19	Selected	GNU canonical	PENDING	PENDING	GPL-3.0-or-later	PENDING	PENDING	PENDING	exact source record pending
+0.5	GNU Autoconf	2.73	Selected	GNU canonical	PENDING	PENDING	GPL-3.0-or-later WITH Autoconf-exception-3.0	PENDING	PENDING	PENDING	verify exact release/license mapping
+0.6	GNU Automake	1.17	Selected	GNU canonical	PENDING	PENDING	GPL family / exact expression pending	PENDING	PENDING	PENDING	exact source record pending
+0.7	GNU Libtool	2.5.4	Selected	GNU canonical	PENDING	PENDING	GPL family / exact expression pending	PENDING	PENDING	PENDING	exact source/license mapping pending
+0.8	pkgconf	3.0.x	Candidate	https://github.com/pkgconf/pkgconf	PENDING	PENDING	ISC	PENDING	PENDING	PENDING	final release freeze pending
+0.9A	OpenSSL	3.5.8	Selected	OpenSSL canonical	PENDING	PENDING	Apache-2.0	PENDING	PENDING	PENDING	canonical artifact/signature required
+0.9B	zlib	1.3.2	Selected	https://zlib.net/	PENDING	PENDING	Zlib	PENDING	PENDING	PENDING	re-derive digest from canonical artifact
+0.9C	bzip2	1.0.8	Selected	Sourceware canonical	PENDING	PENDING	bzip2 license	PENDING	PENDING	PENDING	re-derive digest from canonical artifact
+0.9D	XZ/liblzma	5.8.3	Selected	Tukaani canonical	PENDING	PENDING	Multi-license	PENDING	PENDING	PENDING	file/package license map required
+0.9E	libffi	3.8.0	Selected	https://github.com/libffi/libffi	12ffd1f9dc56fcea79d2f742f424301ae668d663	PENDING	MIT	PENDING	GitHub upstream review	2026-09-12	recheck release archive digest/license before final freeze
+0.9F	SQLite	TBD	Candidate	SQLite canonical	PENDING	PENDING	Public Domain / exact source statement	PENDING	PENDING	PENDING	select exact release
+0.9G	ncurses	6.6	Selected	Invisible-Island canonical	PENDING	PENDING	MIT-style ncurses	PENDING	PENDING	PENDING	verify canonical archive/signature/license
+0.9H	libedit	3.1-20260512	Selected	https://thrysoee.dk/editline/	PENDING	PENDING	BSD-style	PENDING	PENDING	PENDING	verify canonical artifact/hash/license
+0.9I	Expat	TBD	Candidate	libexpat canonical	PENDING	PENDING	MIT	PENDING	PENDING	PENDING	select exact release
+0.9J	zstd	TBD	Optional	zstd canonical	PENDING	PENDING	permissive path to verify	PENDING	PENDING	PENDING	only if required
+0.10	CPython	TBD	Blocked	Python canonical	PENDING	PENDING	PSF-2.0 + bundled licenses	PENDING	PENDING	PENDING	blocked by sub-gate
+0.11	Meson	TBD	Blocked	Meson canonical	PENDING	PENDING	Apache-2.0	PENDING	PENDING	PENDING	blocked by controlled CPython

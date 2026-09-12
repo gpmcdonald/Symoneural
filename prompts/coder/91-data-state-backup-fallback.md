@@ -1,0 +1,90 @@
+# Coder Fallback Prompt — Data / State / Backup Readiness
+
+## When To Use
+
+Use only after:
+
+1. Long-Hand Method failed
+2. Script Method failed
+3. documented workarounds failed
+
+## Workflow
+
+`workflows/91-data-state-backup/README.md`
+
+## Objective
+
+Classify state, define backup scope, and prove restore before unattended operation.
+
+## Prerequisites
+
+- applicable preceding hold points are satisfied or explicitly identified as unresolved
+- required source/configuration identity is known
+- prior evidence is preserved
+
+## Required Hold Point
+
+Persistent state is documented, secrets are separated, backups complete, and a restore test succeeds.
+
+## Evidence That Must Be Preserved
+
+- state inventory
+- backup manifest
+- backup result
+- restore result
+- retention policy
+- excluded-state list
+
+## Known Failure Classes Already Considered
+
+- **Backup succeeds but restore fails:** Backup is invalid; fix and rerun both backup and restore.
+- **Large models dominate backup:** Separate re-downloadable artifacts from authoritative local-only artifacts, preserving provenance.
+- **Secrets included in ordinary archive:** Move to protected secret storage and encrypt/restrict any required secret backup.
+
+## Non-Negotiable Constraints
+
+- Do not bypass or weaken the hold point.
+- Do not use `AUTOREV`, `latest`, floating branches, or unrecorded mirrors for accepted state.
+- Do not substitute host dependencies where controlled dependencies are required.
+- Do not expose secrets.
+- Do not use destructive Git/workspace cleanup.
+- Do not mark anything Built/Tested/Integration Verified/Frozen without evidence.
+- Prefer the smallest reversible change.
+- Stop for Garrett's technical approval if architecture, licensing posture, security policy, canonical source, frozen interfaces, or acceptance criteria must change.
+
+## Required Coder Response
+
+1. **Failure Classification**
+2. **Most Likely Root Cause**
+3. **Evidence Needed If Root Cause Is Not Yet Proven**
+4. **Minimal Corrective Change**
+5. **Exact Files/Commands To Change Or Run**
+6. **Why The Change Does Not Weaken The Hold Point**
+7. **Re-Verification Procedure**
+8. **Documentation/Recipe/Evidence Updates Required**
+9. **Stop Condition Requiring Human Authorization**
+
+## Failure Report Template
+
+```text
+WORKFLOW:
+91-data-state-backup
+
+FAILED STEP:
+
+COMMAND:
+
+EXIT CODE:
+
+STDOUT/STDERR:
+
+SOURCE / RECIPE / SERVICE / CONFIG IDENTITY:
+
+ENVIRONMENT:
+
+WHAT WAS ALREADY TRIED:
+
+SECURITY / DATA / LICENSE IMPACT:
+
+OTHER EVIDENCE:
+```

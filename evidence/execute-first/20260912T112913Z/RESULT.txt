@@ -1,0 +1,62 @@
+EXECUTE-FIRST sequence — run record
+===================================
+
+Ran on:   an ephemeral cloud container (Ubuntu 24.04.4, no GPU), NOT the
+          SyMoNeuRaL reference machine. See CAPTURE-HOST.txt in the
+          current-system and host-toolchain capture directories.
+
+Step 0  Read IMMEDIATE-ACTIONS.md
+        DONE — read, not actioned. Both P0 items are owner actions that
+        cannot be performed from here and are recorded as open below.
+
+Step 1  python3 scripts/symo-doc-audit.py
+        PASS — DOC AUDIT: PASS (31 workflows)
+
+Step 2  ./workflows/00a-current-system-reference/run.sh --execute
+        RAN — evidence/current-system/20260912T112913Z/
+        NOT VALID AS STAGE -1 EVIDENCE. Captured the wrong machine.
+        Must be re-run on the reference machine.
+
+Step 3  ./workflows/00-host-toolchain-record/run.sh --execute
+        RAN — evidence/host-toolchain/20260912T112913Z/
+        NOT VALID AS THE ADR-006 STAGE 0.0 BOUNDARY. Captured the wrong
+        machine. Must be re-run on the reference machine.
+
+Step 4  ./scripts/demo-contract-slice.sh
+        PASS — mock control plane served health, status and an SSE stream;
+        3/3 contract tests passed including the 404 negative control.
+        Mock/scaffold evidence only. Not Core Bring-Up.
+
+Step 5  ./scripts/symo-master-orchestrator.sh --preflight
+        PASS (reports blocked) — 21 of 21 Stage 0 source-lock rows still
+        contain PENDING fields. Stage 0 automated build execution remains
+        blocked until recipes and source locks are complete.
+
+Step 6  Work Stage 0 from the workflow READMEs
+        NOT STARTED — correctly blocked by step 5. EXECUTE-FIRST states
+        that any row containing PENDING in config/source-locks.tsv is not
+        frozen, and that pending digests must not be replaced with guessed
+        values. No digest, commit or licence checksum was invented.
+
+Open owner actions carried from IMMEDIATE-ACTIONS.md
+----------------------------------------------------
+P0  Credential rotation. The v4/v5 review chain reports credentials that
+    may have been exposed. Not performed from here and not verifiable
+    from here. When done, record service name, rotation timestamp,
+    operator, integrations re-tested and result under
+    evidence/security/credential-rotation/. No secret values in package.
+
+P0  Public command/tool execution boundary. If a remotely reachable token
+    can authorize commands or tools, restrict reachability, separate
+    authentication from authorization, add rate limiting, and run
+    unauthorized negative controls before public exposure.
+
+P1  Preserve current-system evidence before destructive change. Step 2
+    above does not satisfy this, because it ran on the wrong machine.
+
+Next action on the reference machine
+------------------------------------
+  python3 scripts/symo-doc-audit.py
+  ./workflows/00a-current-system-reference/run.sh --execute
+  ./workflows/00-host-toolchain-record/run.sh --execute
+  ./scripts/symo-master-orchestrator.sh --preflight

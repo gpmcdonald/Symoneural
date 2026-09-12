@@ -1,0 +1,29 @@
+NOT THE REFERENCE MACHINE.
+
+This capture was taken inside an ephemeral cloud container used to run the
+EXECUTE-FIRST sequence, not on the SyMoNeuRaL reference machine.
+
+Captured host:
+  Linux vm 6.18.44-fc-v24 x86_64
+  Ubuntu 24.04.4 LTS
+  no NVIDIA GPU present (nvidia-smi absent, no lspci)
+
+Reference machine per Current-System.md:
+  Alienware Aurora R11 / Intel Z490 / i9-10900KF / 96 GB DDR4
+  NVIDIA GeForce RTX 5070 Ti, ~16 GB VRAM
+  known-good NVIDIA driver baseline 615.71.09
+  Crucial P310 2 TB NVMe
+  Debian-family host toolchain
+
+What this evidence is good for:
+  proving the capture scripts execute and produce the expected artifacts
+
+What it is NOT good for:
+  any Stage -1 current-system reference figure
+  any Stage 0.0 host compiler/linker/libc boundary record
+  any GPU or driver baseline
+
+Both workflows must be re-run on the reference machine before their output is
+used as evidence. Per ADR-006 the Stage 0.0 toolchain boundary is a property of
+the machine the rebuild actually happens on; a record taken elsewhere is not
+that boundary.

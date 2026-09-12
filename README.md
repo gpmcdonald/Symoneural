@@ -1,71 +1,61 @@
-# SyMoNeuRaL
+# SyMoNeuRaL Documentation / Development Package v6
 
-SyMoNeuRaL is an AI‑driven web platform with:
+## Start Here
 
-- **Project 1 – Backend Core** (FastAPI + Uvicorn)
-- **Project 2 – Layout Engine** (JSON‑driven UI + theming)
-- **Project 3 – Auth + Credits** (JWT auth + usage accounting)
-- **Project 4 – Stable Diffusion Pipeline** (GPU image generation)
-- **Project 5 – Deploy** (systemd + Caddy + DNS)
-- **Debian Trixie Setup** (OS configuration for the server)
+1. `EXECUTE-FIRST.md`
+2. `IMMEDIATE-ACTIONS.md`
+3. `Build-Stages.md`
+4. `workflows/README.md`
 
-This repository is structured so you can:
-1. Run the backend locally
-2. Deploy it on a Debian Trixie server
-3. Extend it with more models, layouts, or services
+## Architecture
 
-## The Framework
+- `SyMoNeuRaL.md`
+- `System-Overview.md`
+- `Runtime-Registry.md`
+- `Architecture-Decisions.md`
+- `Governance.md`
+- `Hardware-Specification.md`
+- `Software-Specification.md`
+- `Functional-Specification.md`
+- `System-BOM.md`
 
-The architectural idiom this system had already written five times, now named
-and built: **one record, several readers, a test asserting they agree.**
+## Build / Source
 
-- [`THE-FRAMEWORK.md`](THE-FRAMEWORK.md) — what it is and what it replaces
-- [`symoneural-canon/`](symoneural-canon/) — the library, seven SyMoNeuRaL
-  records, the guards, and the suite
+- `Build-Stages.md`
+- `Build-Transparency.md`
+- `Source-Dependencies.md`
+- `Automation-Blueprint.md`
+- `config/source-locks.tsv`
+- `config/effort-budget.tsv`
 
-```bash
-cd symoneural-canon && ./symon-canon agree
-```
+## Current System / Migration
 
-## Repo Structure (suggested)
+- `Current-System.md`
 
-```text
-.
-├── backend/          # FastAPI application (app/, requirements.txt, etc.)
-├── frontend/         # (Future) Web UI
-├── docs/             # All architecture & setup docs
-│   ├── project1_backend.md
-│   ├── project2_layout_engine.md
-│   ├── project3_auth_credits.md
-│   ├── project4_sd_pipeline.md
-│   ├── project5_deploy.md
-│   └── debian_trixie_setup.md
-└── README.md
-```
+## Security / Reliability / Commissioning
 
-## Quick Start (Local Dev)
+- `Security-Threat-Model.md`
+- `Data-State-Model.md`
+- `Testing-Strategy.md`
+- `Operations.md`
+- `System-Definition-of-Done.md`
+- `Commissioning.md`
+- `Glossary.md`
 
-```bash
-cd backend
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+## Execution / Development
 
-uvicorn app.main:app --reload --port 8000
-```
+- `workflows/README.md`
+- `prompts/coder/README.md`
+- `scripts/`
+- `development/`
+- `evidence/README.md`
 
-Then open:
+## Review / Change Record
 
-- http://localhost:8000        – health
-- http://localhost:8000/docs   – interactive API docs
+- `Documentation-Reconciliation.md`
+- `reviews/README.md`
 
-## Documentation
+## Also In This Repository
 
-All details for each project are in the [`docs/`](docs/) folder:
-
-- [Project 1 – Backend Core](docs/project1_backend.md)
-- [Project 2 – Layout Engine](docs/project2_layout_engine.md)
-- [Project 3 – Auth + Credits](docs/project3_auth_credits.md)
-- [Project 4 – Stable Diffusion Pipeline](docs/project4_sd_pipeline.md)
-- [Project 5 – Deploy](docs/project5_deploy.md)
-- [Debian Trixie Setup](docs/debian_trixie_setup.md)
+- `symoneural-canon/` — record/reader/guard tooling merged from PR #1. Not part
+  of the v6 package and not on any workflow path.

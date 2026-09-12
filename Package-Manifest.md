@@ -1,0 +1,194 @@
+# SyMoNeuRaL Documentation Package Manifest
+
+Version: v6
+Reconciled: 2026-09-12
+
+## Authority
+
+Generated from the actual package tree.
+
+## Files
+
+- `Architecture-Decisions.md`
+- `Automation-Blueprint.md`
+- `Build-Stages.md`
+- `Build-Transparency.md`
+- `Commissioning.md`
+- `Current-System.md`
+- `Data-State-Model.md`
+- `Documentation-Reconciliation.md`
+- `EXECUTE-FIRST.md`
+- `Functional-Specification.md`
+- `Glossary.md`
+- `Governance.md`
+- `Hardware-Specification.md`
+- `IMMEDIATE-ACTIONS.md`
+- `Operations.md`
+- `README.md`
+- `Runtime-Registry.md`
+- `Security-Threat-Model.md`
+- `Software-Specification.md`
+- `Source-Dependencies.md`
+- `SyMoNSaysLLC.md`
+- `SyMoNeuRaL.md`
+- `System-BOM.md`
+- `System-Definition-of-Done.md`
+- `System-Overview.md`
+- `Testing-Strategy.md`
+- `config/effort-budget.tsv`
+- `config/project.env.example`
+- `config/source-locks.tsv`
+- `config/state-inventory.tsv`
+- `development/contracts/error-envelope.schema.json`
+- `development/contracts/event-envelope.schema.json`
+- `development/mock-control-plane/__pycache__/mock_server.cpython-313.pyc`
+- `development/mock-control-plane/index.html`
+- `development/mock-control-plane/mock_server.py`
+- `development/symoneural-api/README.md`
+- `development/symoneural-api/pyproject.toml`
+- `development/symoneural-api/src/symoneural_api/__init__.py`
+- `development/symoneural-api/src/symoneural_api/__pycache__/__init__.cpython-313.pyc`
+- `development/symoneural-api/src/symoneural_api/__pycache__/main.cpython-313.pyc`
+- `development/symoneural-api/src/symoneural_api/__pycache__/models.cpython-313.pyc`
+- `development/symoneural-api/src/symoneural_api/main.py`
+- `development/symoneural-api/src/symoneural_api/models.py`
+- `development/symoneural-cli/__pycache__/symo_cli.cpython-313.pyc`
+- `development/symoneural-cli/symo_cli.py`
+- `development/tests/__pycache__/test_mock_contract.cpython-313.pyc`
+- `development/tests/test_mock_contract.py`
+- `evidence/README.md`
+- `evidence/package-v6-contract-demo.txt`
+- `evidence/package-v6-development-tests.txt`
+- `evidence/package-v6-doc-audit.txt`
+- `evidence/package-v6-final-validation.txt`
+- `prompts/coder/00-host-toolchain-record-fallback.md`
+- `prompts/coder/00-workspace-bootstrap-fallback.md`
+- `prompts/coder/00a-current-system-reference-fallback.md`
+- `prompts/coder/01-stage0-toolchain-fallback.md`
+- `prompts/coder/02-cpython-subgate-fallback.md`
+- `prompts/coder/02a-stage1-self-rebuild-fallback.md`
+- `prompts/coder/03-source-ingest-fallback.md`
+- `prompts/coder/04-symoneural-api-fallback.md`
+- `prompts/coder/05-gpu-baseline-fallback.md`
+- `prompts/coder/06-frontend-shell-fallback.md`
+- `prompts/coder/07-symoneural-llm-fallback.md`
+- `prompts/coder/08-symoneural-ravencalc-fallback.md`
+- `prompts/coder/09-symoneural-cli-fallback.md`
+- `prompts/coder/10-model-acquisition-quantization-fallback.md`
+- `prompts/coder/11-training-lora-fallback.md`
+- `prompts/coder/12-symoneural-streamer-fallback.md`
+- `prompts/coder/13-symoneural-remix-fallback.md`
+- `prompts/coder/14-symoneural-live-fallback.md`
+- `prompts/coder/15-symoneural-crypto-fallback.md`
+- `prompts/coder/16-symoneural-studio-fallback.md`
+- `prompts/coder/17-robotics-simulation-fallback.md`
+- `prompts/coder/18-symoneural-tune-late-fallback.md`
+- `prompts/coder/19-symoneural-adaptive-fabric-fallback.md`
+- `prompts/coder/20-symoneural-web-fallback.md`
+- `prompts/coder/90-security-readiness-fallback.md`
+- `prompts/coder/91-data-state-backup-fallback.md`
+- `prompts/coder/92-testing-guard-validation-fallback.md`
+- `prompts/coder/93-operations-readiness-fallback.md`
+- `prompts/coder/94-system-definition-of-done-fallback.md`
+- `prompts/coder/95-commissioning-fallback.md`
+- `prompts/coder/99-master-orchestrator-fallback.md`
+- `prompts/coder/README.md`
+- `reviews/DOC-PACKAGE-REVIEW-v4.md`
+- `reviews/README.md`
+- `reviews/v5-review-response-summary.md`
+- `scripts/__pycache__/symo-doc-audit.cpython-313.pyc`
+- `scripts/demo-contract-slice.sh`
+- `scripts/lib/symo-common.sh`
+- `scripts/symo-build-cpython-subgate.sh`
+- `scripts/symo-build-stage0-toolchain.sh`
+- `scripts/symo-commission-preflight.sh`
+- `scripts/symo-current-system-capture.sh`
+- `scripts/symo-devtool-ingest-sources.sh`
+- `scripts/symo-doc-audit.py`
+- `scripts/symo-host-toolchain-record.sh`
+- `scripts/symo-init-workspace.sh`
+- `scripts/symo-master-orchestrator.sh`
+- `scripts/symo-stage0-preflight.sh`
+- `scripts/symo-workflow.sh`
+- `symo-build-cpython-subgate.sh`
+- `symo-build-stage0-toolchain.sh`
+- `symo-devtool-ingest-sources.sh`
+- `symo-init-workspace.sh`
+- `symo-master-orchestrator.sh`
+- `workflows/00-host-toolchain-record/README.md`
+- `workflows/00-host-toolchain-record/run.sh`
+- `workflows/00-workspace-bootstrap/README.md`
+- `workflows/00-workspace-bootstrap/run.sh`
+- `workflows/00a-current-system-reference/README.md`
+- `workflows/00a-current-system-reference/run.sh`
+- `workflows/01-stage0-toolchain/README.md`
+- `workflows/01-stage0-toolchain/run.sh`
+- `workflows/02-cpython-subgate/README.md`
+- `workflows/02-cpython-subgate/run.sh`
+- `workflows/02a-stage1-self-rebuild/README.md`
+- `workflows/02a-stage1-self-rebuild/run.sh`
+- `workflows/03-source-ingest/README.md`
+- `workflows/03-source-ingest/run.sh`
+- `workflows/04-symoneural-api/README.md`
+- `workflows/04-symoneural-api/run.sh`
+- `workflows/05-gpu-baseline/README.md`
+- `workflows/05-gpu-baseline/run.sh`
+- `workflows/06-frontend-shell/README.md`
+- `workflows/06-frontend-shell/run.sh`
+- `workflows/07-symoneural-llm/README.md`
+- `workflows/07-symoneural-llm/run.sh`
+- `workflows/08-symoneural-ravencalc/README.md`
+- `workflows/08-symoneural-ravencalc/run.sh`
+- `workflows/09-symoneural-cli/README.md`
+- `workflows/09-symoneural-cli/run.sh`
+- `workflows/10-model-acquisition-quantization/README.md`
+- `workflows/10-model-acquisition-quantization/run.sh`
+- `workflows/11-training-lora/README.md`
+- `workflows/11-training-lora/run.sh`
+- `workflows/12-symoneural-streamer/README.md`
+- `workflows/12-symoneural-streamer/run.sh`
+- `workflows/13-symoneural-remix/README.md`
+- `workflows/13-symoneural-remix/run.sh`
+- `workflows/14-symoneural-live/README.md`
+- `workflows/14-symoneural-live/run.sh`
+- `workflows/15-symoneural-crypto/README.md`
+- `workflows/15-symoneural-crypto/run.sh`
+- `workflows/16-symoneural-studio/README.md`
+- `workflows/16-symoneural-studio/run.sh`
+- `workflows/17-robotics-simulation/README.md`
+- `workflows/17-robotics-simulation/run.sh`
+- `workflows/18-symoneural-tune-late/README.md`
+- `workflows/18-symoneural-tune-late/run.sh`
+- `workflows/19-symoneural-adaptive-fabric/README.md`
+- `workflows/19-symoneural-adaptive-fabric/run.sh`
+- `workflows/20-symoneural-web/README.md`
+- `workflows/20-symoneural-web/run.sh`
+- `workflows/90-security-readiness/README.md`
+- `workflows/90-security-readiness/run.sh`
+- `workflows/91-data-state-backup/README.md`
+- `workflows/91-data-state-backup/run.sh`
+- `workflows/92-testing-guard-validation/README.md`
+- `workflows/92-testing-guard-validation/run.sh`
+- `workflows/93-operations-readiness/README.md`
+- `workflows/93-operations-readiness/run.sh`
+- `workflows/94-system-definition-of-done/README.md`
+- `workflows/94-system-definition-of-done/run.sh`
+- `workflows/95-commissioning/README.md`
+- `workflows/95-commissioning/run.sh`
+- `workflows/99-master-orchestrator/README.md`
+- `workflows/99-master-orchestrator/run.sh`
+- `workflows/README.md`
+
+## v6 Controls
+
+- Stage -1 reference capture
+- Stage 0.0 host toolchain record
+- Stage 1 self-rebuild gate
+- recurring security/data/testing/operations gates
+- numeric effort escalation
+- Stage 12 commissioning
+- source verification metadata
+- uniform workflow + Coder fallback structure
+- executable safe evidence/preflight scripts
+- dependency-free contract demo
+- Stage 2A target API source scaffold

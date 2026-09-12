@@ -1,0 +1,8 @@
+test_health (test_mock_contract.T.test_health) ... ok
+test_negative_unknown_route (test_mock_contract.T.test_negative_unknown_route) ... ok
+test_status (test_mock_contract.T.test_status) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.787s
+
+OK

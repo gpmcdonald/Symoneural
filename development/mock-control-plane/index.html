@@ -1,0 +1,3 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SyMoNeuRaL Contract Slice</title></head><body><h1>SyMoNeuRaL Contract Slice</h1><pre id="status">loading...</pre><pre id="stream"></pre><script>
+(async()=>{const s=await fetch('/v1/status').then(r=>r.json());document.getElementById('status').textContent=JSON.stringify(s,null,2);const es=new EventSource('/v1/streams/mock');es.onmessage=(e)=>{document.getElementById('stream').textContent+=e.data+'\n';};})();
+</script></body></html>

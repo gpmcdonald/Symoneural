@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SyMoNeuRaL Event Envelope",
+  "type": "object",
+  "required": [
+    "event",
+    "request_id",
+    "data"
+  ],
+  "properties": {
+    "event": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

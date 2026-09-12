@@ -1,0 +1,56 @@
+DOC AUDIT: PASS (31 workflows)
+{
+  "status": "ok",
+  "service": "symoneural-api-mock"
+}
+{
+  "api_version": "v1",
+  "mode": "mock",
+  "runtimes": {
+    "symoneural-llm": "unavailable",
+    "symoneural-ravencalc": "unavailable"
+  }
+}
+{
+  "event": "start",
+  "request_id": "d160316e-c8ec-4082-ae59-c21744c14db5",
+  "sequence": 0,
+  "data": {
+    "type": "start"
+  }
+}
+{
+  "event": "token",
+  "request_id": "d160316e-c8ec-4082-ae59-c21744c14db5",
+  "sequence": 1,
+  "data": {
+    "type": "token",
+    "text": "SyMoNeuRaL"
+  }
+}
+{
+  "event": "token",
+  "request_id": "d160316e-c8ec-4082-ae59-c21744c14db5",
+  "sequence": 2,
+  "data": {
+    "type": "token",
+    "text": " contract stream"
+  }
+}
+{
+  "event": "complete",
+  "request_id": "d160316e-c8ec-4082-ae59-c21744c14db5",
+  "sequence": 3,
+  "data": {
+    "type": "complete"
+  }
+}
+Contract slice demo: PASS (mock only; not production Core Bring-Up).
+test_health (test_mock_contract.T.test_health) ... ok
+test_negative_unknown_route (test_mock_contract.T.test_negative_unknown_route) ... ok
+test_status (test_mock_contract.T.test_status) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.735s
+
+OK

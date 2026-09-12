@@ -1,0 +1,7 @@
+Filesystem     Type   Size  Used Avail Use% Mounted on
+tmpfs          tmpfs   16G     0   16G   0% /dev/shm
+/dev/vda       ext4   252G  7.1G   30G  20% /
+/dev/vdc       ext4   235M  208M   23M  91% /opt/claude-code
+/dev/vdd       ext4    47M   30M   16M  66% /opt/env-runner
+tmpfs          tmpfs  7.9G     0  7.9G   0% /sys/fs/cgroup
+tmpfs          tmpfs  1.0M     0  1.0M   0% /run/sandbox-telemetry

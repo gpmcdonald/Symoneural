@@ -1,0 +1,103 @@
+### STEP 1 — python3 scripts/symo-doc-audit.py
+DOC AUDIT: PASS (31 workflows)
+exit=0
+
+### STEP 2 — ./workflows/00a-current-system-reference/run.sh --execute
+==> Writing non-secret current-system evidence to /home/user/Symoneural/evidence/current-system/20260912T112913Z
+==> Current-system capture complete: /home/user/Symoneural/evidence/current-system/20260912T112913Z
+exit=0
+
+### STEP 3 — ./workflows/00-host-toolchain-record/run.sh --execute
+==> Host toolchain capture complete: /home/user/Symoneural/evidence/host-toolchain/20260912T112913Z
+exit=0
+
+### STEP 4 — ./scripts/demo-contract-slice.sh
+{
+  "status": "ok",
+  "service": "symoneural-api-mock"
+}
+{
+  "api_version": "v1",
+  "mode": "mock",
+  "runtimes": {
+    "symoneural-llm": "unavailable",
+    "symoneural-ravencalc": "unavailable"
+  }
+}
+{
+  "event": "start",
+  "request_id": "0fd1e67a-9fbc-4ce4-917f-4073283d43b3",
+  "sequence": 0,
+  "data": {
+    "type": "start"
+  }
+}
+{
+  "event": "token",
+  "request_id": "0fd1e67a-9fbc-4ce4-917f-4073283d43b3",
+  "sequence": 1,
+  "data": {
+    "type": "token",
+    "text": "SyMoNeuRaL"
+  }
+}
+{
+  "event": "token",
+  "request_id": "0fd1e67a-9fbc-4ce4-917f-4073283d43b3",
+  "sequence": 2,
+  "data": {
+    "type": "token",
+    "text": " contract stream"
+  }
+}
+{
+  "event": "complete",
+  "request_id": "0fd1e67a-9fbc-4ce4-917f-4073283d43b3",
+  "sequence": 3,
+  "data": {
+    "type": "complete"
+  }
+}
+test_health (test_mock_contract.T.test_health) ... ok
+test_negative_unknown_route (test_mock_contract.T.test_negative_unknown_route) ... ok
+test_status (test_mock_contract.T.test_status) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.110s
+
+OK
+Contract slice demo: PASS (mock only; not production Core Bring-Up).
+exit=0
+
+### STEP 5 — ./scripts/symo-master-orchestrator.sh --preflight
+DOC AUDIT: PASS (31 workflows)
+DOC AUDIT: PASS (31 workflows)
+Required Stage 0 rows still containing PENDING fields:
+ - 0.0 Host compiler/linker/libc version=HOST
+ - 0.1 CMake version=4.4.3
+ - 0.2 Ninja version=1.13.2
+ - 0.3 GNU Make version=4.4.1
+ - 0.4 GNU M4 version=1.4.19
+ - 0.5 GNU Autoconf version=2.73
+ - 0.6 GNU Automake version=1.17
+ - 0.7 GNU Libtool version=2.5.4
+ - 0.8 pkgconf version=3.0.x
+ - 0.9A OpenSSL version=3.5.8
+ - 0.9B zlib version=1.3.2
+ - 0.9C bzip2 version=1.0.8
+ - 0.9D XZ/liblzma version=5.8.3
+ - 0.9E libffi version=3.8.0
+ - 0.9F SQLite version=TBD
+ - 0.9G ncurses version=6.6
+ - 0.9H libedit version=3.1-20260512
+ - 0.9I Expat version=TBD
+ - 0.9J zstd version=TBD
+ - 0.10 CPython version=TBD
+ - 0.11 Meson version=TBD
+Stage 0 automated build execution remains blocked until recipes/source locks are complete.
+
+Safe next steps:
+  ./workflows/00a-current-system-reference/run.sh --execute
+  ./workflows/00-host-toolchain-record/run.sh --execute
+  ./scripts/demo-contract-slice.sh
+exit=0
