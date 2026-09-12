@@ -1010,7 +1010,7 @@ OPERATIONS.append(dict(
 
 
 OPERATIONS.append(dict(
-    id="preserve-backend-vendor", kind="move_out", src="backend/vendor",
+    id="preserve-backend-vendor", kind="move_out", src="archive/vendor-sdks",
     keep_source=True, dest="Symoneural/Reference/backend-vendor-20260909",
     why="PRESERVED, NOT RETIRED, and the reversal is deliberate. The re-run probes still "
         "show RUNTIME_REQUIRED_LOCAL=0 and UNKNOWN=0, but the instruction to retire was "

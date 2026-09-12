@@ -49,7 +49,7 @@ def _repo_root() -> Path:
 
 ROOT = _repo_root()
 
-# `backend/vendor/` is 15,297 files of vendored SDKs that nothing imports; `references/` is
+# `archive/vendor-sdks/` is 15,297 files of vendored SDKs that nothing imports; `references/` is
 # inspiration, never a source. Neither is the serving path. Every dot-directory is pruned as
 # a class rather than by name -- the agent worktree directories are full duplicates of the
 # tree that double every result with stale copies, and naming that one directly is what

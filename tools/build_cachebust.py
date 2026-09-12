@@ -37,14 +37,23 @@ SITE = ROOT / "site"
 # would still resolve correctly here -- but the same ordering mistake in a `find -regex`
 # alternation silently dropped every .json file in this repo once, and there is no cost to
 # writing it the safe way in both places.
+#
+# The name may contain SLASHES. Assets moved out of a flat site/ into site/css and site/js
+# on 2026-09-11, and the previous class -- [A-Za-z0-9._-]+, no slash -- silently stopped
+# matching them. Nothing would have errored: every subdirectory asset would simply have
+# lost its cache-busting stamp and started being served stale for a week by the
+# Caddyfile's `max-age=604800`. A regex that quietly matches less is the worst shape of
+# this bug, so the test asserts a nested asset gets stamped.
 ASSET = re.compile(
-    r'(?P<attr>href|src)="/(?P<file>[A-Za-z0-9._-]+\.(?:woff2|css|svg|png|js))'
+    r'(?P<attr>href|src)="/(?P<file>[A-Za-z0-9._/-]+\.(?:woff2|css|svg|png|js))'
     r'(?:\?v=[0-9a-f]+)?"'
 )
 
 
 def digest(name: str) -> str | None:
-    f = SITE / name
+    f = (SITE / name).resolve()
+    if SITE.resolve() not in f.parents and f != SITE.resolve():
+        return None                      # never stamp a path that escapes site/
     if not f.is_file():
         return None
     return hashlib.sha256(f.read_bytes()).hexdigest()[:10]

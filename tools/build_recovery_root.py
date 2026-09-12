@@ -253,7 +253,7 @@ def job_source_bundles(release: str, dry: bool) -> dict:
         # with our name on the file. They stay in Git -- that is a separate decision, made
         # elsewhere and recorded in LICENSES.md -- but they do not travel in a bundle that
         # claims to be our source.
-        VENDOR = ("backend/vendor/", "external/", "/node_modules/", "/.venv/",
+        VENDOR = ("archive/vendor-sdks/", "external/", "/node_modules/", "/.venv/",
                   "/target/release/", "/target/debug/")
         kept = [f for f in files if not any(v in "/" + f for v in VENDOR)]
         excluded = len(files) - len(kept)

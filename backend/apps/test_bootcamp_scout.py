@@ -36,7 +36,7 @@ class VendoredCodeIsNotOurs(unittest.TestCase):
     def test_vendored_paths_are_recognised(self):
         for p in ("backend/apps/studio/x/site-packages/foo/bar.py",
                   "backend/apps/sigils/.venv/lib/thing.py",
-                  "backend/vendor/sdk/mod.py",
+                  "archive/vendor-sdks/sdk/mod.py",
                   "backend/apps/a/node_modules/b/c.py",
                   "backend/apps/a/__pycache__/b.pyc",
                   "backend/apps/a/thing.dist-info/RECORD.py"):

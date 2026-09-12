@@ -670,7 +670,7 @@ def sdk_survey() -> list[dict]:
 
 
 def vendor_sdks() -> int:
-    """Copy every permissively licensed SDK into backend/vendor/, and write the manifest.
+    """Copy every permissively licensed SDK into archive/vendor-sdks/, and write the manifest.
 
     Idempotent: each destination is removed and rewritten from the source, so a second run
     produces byte-identical trees and `git status` stays clean. That is the repo's standing
@@ -727,7 +727,7 @@ def _vendor_manifest(rows: list[dict]) -> str:
             if r["licence_file"] else "It ships **no licence file at all**."))
         for r in left) or "_none — every SDK found carried a grant._"
 
-    return f"""# backend/vendor — what is here, where it came from, and what was refused
+    return f"""# archive/vendor-sdks — what is here, where it came from, and what was refused
 
 Written by `tools/index_references.py vendor`. Do not hand-edit: it is regenerated, and a
 hand-added row would be a claim nobody read a licence file to make.
@@ -781,7 +781,7 @@ precedent. Building it is not part of #103; knowing it is required before anybod
 
 ```bash
 python3 tools/index_references.py vendor      # idempotent -- run twice and diff
-git status --porcelain backend/vendor         # .gitignore has unanchored *.log, *.key, *.bak
+git status --porcelain archive/vendor-sdks         # .gitignore has unanchored *.log, *.key, *.bak
 ```
 
 That second line is not optional. `.gitignore` carries `*.log`, `*.bak`, `*.key`,

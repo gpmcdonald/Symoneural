@@ -136,14 +136,14 @@ class CredentialContainmentTests(unittest.TestCase):
         """
         examples = [p for p in _git("ls-files").split()
                     if (p.endswith(".example") or p.endswith(".env.example"))
-                    # `backend/vendor/` is third-party source #103 copied out of
+                    # `archive/vendor-sdks/` is third-party source #103 copied out of
                     # `external/` under a read licence. Upstream's own templates are not
                     # ours to edit, and editing one would be worse than leaving it: the whole
                     # value of a vendored tree is that it matches the upstream commit recorded
-                    # in `backend/vendor/PROVENANCE.md`, and a locally-blanked line makes that
+                    # in `archive/vendor-sdks/PROVENANCE.md`, and a locally-blanked line makes that
                     # claim false while looking tidier.
                     #
-                    # Caught by this test the moment `backend/vendor` became tracked, which is
+                    # Caught by this test the moment `archive/vendor-sdks` became tracked, which is
                     # exactly when it should have been:
                     # `agent-sdk-workshop/.env.example` carries `ANTHROPIC_API_KEY=sk-ant-...`.
                     # That is a placeholder, and the rule above deliberately cannot tell a
@@ -154,7 +154,7 @@ class CredentialContainmentTests(unittest.TestCase):
                     # Third of three walkers pruned for this tree; `test_credential_header.py`
                     # and `test_references_boundary.py` are the others, each for the same
                     # reason and each recorded at its own prune.
-                    and not p.startswith("backend/vendor/")]
+                    and not p.startswith("archive/vendor-sdks/")]
         self.assertTrue(examples, "expected at least one tracked *.example file")
         self.assertTrue(
             any(p.startswith(("backend/apps/", "ops/", "scripts/")) for p in examples),

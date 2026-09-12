@@ -290,7 +290,7 @@ esac
 # throwaway repository rather than assumed.
 #
 # `git hash-object` was rejected as the primitive: without --path it does not apply clean
-# filters (this tree has .gitattributes under backend/vendor/), and on a symlink it FOLLOWS
+# filters (this tree has .gitattributes under archive/vendor-sdks/), and on a symlink it FOLLOWS
 # the link and hashes the target's content, while git stores the link target string -- so
 # symlink candidates would compare as drifted-or-clean by accident.
 #

@@ -17,7 +17,7 @@ asserts it rather than recording it.
 
 **Does not count, and the distinction is the whole test:**
 
-  * `backend/vendor/anthropics/**` -- the vendored Anthropic SDK. It legitimately addresses
+  * `archive/vendor-sdks/anthropics/**` -- the vendored Anthropic SDK. It legitimately addresses
     `~/.claude` because that is the product it wraps. Rewriting somebody else's SDK to stop
     naming its own product would be vandalism, and the task forbids modifying vendor trees.
   * `scripts/lib/archive-guard.sh` -- its `.claude/` entry is a PROTECTION rule. The guard
@@ -48,7 +48,7 @@ ROOT = _find_root(pathlib.Path(__file__).resolve())
 #: Third-party and protection-rule exemptions. Short on purpose: a long exempt list is how
 #: a guard stops guarding. Each entry has its reason in the module docstring.
 EXEMPT_PREFIXES = (
-    "backend/vendor/",                     # somebody else's SDK, addressing its own product
+    "archive/vendor-sdks/",                     # somebody else's SDK, addressing its own product
     "scripts/lib/archive-guard.sh",        # a protection rule, not a dependency
     "backend/apps/test_no_claude_dependency.py",
     "backend/apps/test_archive_guard.py",  # tests that the protection rule works

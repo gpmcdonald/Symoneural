@@ -31,7 +31,7 @@ installed distribution that happens to share it.
 
 2. `vendor/` is not ours to run
 -------------------------------
-`backend/vendor/` holds the vendored Anthropic and OpenAI SDKs -- 15,297 tracked files
+`archive/vendor-sdks/` holds the vendored Anthropic and OpenAI SDKs -- 15,297 tracked files
 carrying their own suites, including `e2e-tests/` that expect network access and provider
 credentials. Collecting them aborted the entire first-party run at 48 errors before a
 single first-party test executed, so the suite could not report on itself.
@@ -39,7 +39,7 @@ single first-party test executed, so the suite could not report on itself.
 `collect_ignore_glob` makes the exclusion self-enforcing rather than an `--ignore` flag
 every operator has to remember -- the same reasoning `apps/studio/plugins/reinforce/tests`
 applies to cupy, where the documented exclusion had silently gone stale. Their tests are
-still runnable deliberately, by pointing pytest straight at `backend/vendor/...`; what is
+still runnable deliberately, by pointing pytest straight at `archive/vendor-sdks/...`; what is
 excluded is their appearance in *our* result.
 
 3. The suite must not read this box's real configuration

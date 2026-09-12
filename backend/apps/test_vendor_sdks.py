@@ -1,4 +1,4 @@
-"""`backend/vendor/` — the SDKs #103 copied out of `external/`, and the licence that let them.
+"""`archive/vendor-sdks/` — the SDKs #103 copied out of `external/`, and the licence that let them.
 
 `external/` is `/references` in `.gitignore`: 295 git repos, 109 GB, none of it version
 controlled by us. Garrett asked for the SDKs to live *"in a git location in /backend"*, and
@@ -11,7 +11,7 @@ something a person can check without trusting the tool that wrote it.
 
 ## Why the manifest is re-derived here rather than read
 
-`tools/index_references.py vendor` writes `backend/vendor/PROVENANCE.md` and decides what to
+`tools/index_references.py vendor` writes `archive/vendor-sdks/PROVENANCE.md` and decides what to
 copy, so a test that only read that file would be asking the tool to confirm its own homework.
 #97's `TheProvenanceBuiltByARealExtractionTests` is the precedent and the warning: every
 licence test there called the helper functions directly, so a `license_determined` field
@@ -41,7 +41,7 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-VENDOR = ROOT / "backend" / "vendor"
+VENDOR = ROOT / "archive" / "vendor-sdks"
 MANIFEST = VENDOR / "PROVENANCE.md"
 
 sys.path.insert(0, str(ROOT / "tools"))
@@ -68,8 +68,8 @@ class VendoredSdkTests(unittest.TestCase):
         """The vacuity guard. Every assertion below is satisfied by an empty directory, and
         this repo has already retired checks that scored green on an empty file."""
         trees = _vendored_trees()
-        self.assertTrue(trees, "backend/vendor holds no SDK trees at all")
-        self.assertTrue(MANIFEST.is_file(), "backend/vendor/PROVENANCE.md is missing")
+        self.assertTrue(trees, "archive/vendor-sdks holds no SDK trees at all")
+        self.assertTrue(MANIFEST.is_file(), "archive/vendor-sdks/PROVENANCE.md is missing")
         self.assertGreater(len(MANIFEST.read_text()), 800, "the manifest is a stub")
         names = {f"{p.parent.name}/{p.name}" for p in trees}
         self.assertIn("anthropics/claude-agent-sdk-python", names,
@@ -89,7 +89,7 @@ class VendoredSdkTests(unittest.TestCase):
             with self.subTest(tree=tree.name):
                 verdict, lic_file, evidence = ix.licence_grant(tree)
                 self.assertIn(verdict, ix.VENDORABLE,
-                              f"{tree.name} is in backend/vendor with licence {verdict!r}; "
+                              f"{tree.name} is in archive/vendor-sdks with licence {verdict!r}; "
                               "only a permissive grant may be copied here")
                 self.assertTrue(lic_file, f"{tree.name} has no licence file in the copy")
                 self.assertTrue((tree / lic_file).is_file())
@@ -180,7 +180,7 @@ class VendoredSdkTests(unittest.TestCase):
         # Measured 2026-09-03: this went red listing 58 files, every one a `.pyc` under
         # `__pycache__/`, left behind when a repository-wide pytest run collected the vendored
         # suites. No vendored source was ignored at all. The failure message told the reader to
-        # add a `.gitignore` negation for `backend/vendor`, which would have started committing
+        # add a `.gitignore` negation for `archive/vendor-sdks`, which would have started committing
         # bytecode -- a real change made to satisfy a test that had misread its own evidence.
         #
         # Same rule as `test_control_plane_matrix.is_app_module_dir`: a transient cache directory
@@ -194,7 +194,7 @@ class VendoredSdkTests(unittest.TestCase):
         ignored = [ln for ln in out.stdout.splitlines() if ln.strip()]
         self.assertEqual(ignored[:20], [], (
             f"{len(ignored)} vendored files are gitignored and would never be committed. "
-            "Add a negation to .gitignore for backend/vendor rather than renaming the files, "
+            "Add a negation to .gitignore for archive/vendor-sdks rather than renaming the files, "
             "which would break the copy against its upstream."))
 
     def test_the_tree_walkers_that_audit_our_code_do_not_audit_this_one(self):
@@ -209,10 +209,10 @@ class VendoredSdkTests(unittest.TestCase):
         import test_credential_header as tch
         import test_references_boundary as trb
         self.assertIn("vendor", tch.PRUNED_DIRS,
-                      "test_credential_header walks backend/vendor; it will go red on an "
+                      "test_credential_header walks archive/vendor-sdks; it will go red on an "
                       "upstream SDK naming a header, which is not ours to rename")
         self.assertIn("vendor", trb.SKIP_PARTS,
-                      "test_references_boundary walks backend/vendor")
+                      "test_references_boundary walks archive/vendor-sdks")
 
     def test_the_manifest_says_that_vendoring_is_not_installing(self):
         """The gap most likely to be discovered the expensive way.

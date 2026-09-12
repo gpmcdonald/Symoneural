@@ -77,14 +77,14 @@ EXCLUDE_RE="$EXCLUDE_RE"'|backend/apps/remix/\.env$|\.claude/|\.github/|\.gitign
 # Nothing is deleted from the checkout. Separate deliverables keep their own source; test
 # and reference trees stay available to Coder without becoming customer payload.
 #
-#  backend/vendor/       adopted SDK/reference source; no serving module imports it
+#  archive/vendor-sdks/       adopted SDK/reference source; no serving module imports it
 #  deploy/bento/         explicitly non-live alternate serving experiment
 #  desktop-client/, yocto/
 #                        separate build/package targets, not Python runtime payload
 #  garbo/, incoming/     review/import staging records
 #  tests and test_*.py   verification source, never imported by the running product
 #  root work ledgers     agent/review state rather than product or operator docs
-NONPROD_RE='^(backend/vendor/|deploy/bento/|desktop-client/|yocto/|garbo/|incoming/|tests/)'
+NONPROD_RE='^(archive/vendor-sdks/|deploy/bento/|desktop-client/|yocto/|garbo/|incoming/|tests/)'
 # `.mjs` as well as `.py`: `backend/apps/studio/plugins/reinforce/test_page.mjs` and
 # `ops/gateway/test_contracts.mjs` both shipped in the manifest while this rule read `.py`
 # only -- measured with `--list`. A rule that names one extension of a two-extension test

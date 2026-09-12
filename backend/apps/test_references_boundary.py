@@ -36,7 +36,7 @@ SUFFIXES = (".py", ".mjs", ".js", ".sh", ".cmake", ".txt", ".json")
 
 #: Skipped wholesale: installed trees and generated output are not ours to police here.
 SKIP_PARTS = {"node_modules", ".venv", "build", "__pycache__", "dist", ".git",
-              # `backend/vendor` -- the SDKs #103 copied out of `external/` under a read
+              # `archive/vendor-sdks` -- the SDKs #103 copied out of `external/` under a read
               # licence. Third-party source, and this rule is about OUR code reaching into a
               # read-only tree: a vendored file naming `contrib/llama.cpp/` would be neither
               # a violation we caused nor one we could fix, and it would fire on a `git pull`

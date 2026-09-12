@@ -244,7 +244,7 @@ TRIPWIRE_EXEMPT = {
 
 
 PRUNED_DIRS = {".venv", "node_modules", "contrib", "__pycache__", ".git", "site-packages",
-               # `backend/vendor` -- the SDKs #103 copied out of external/. Third-party
+               # `archive/vendor-sdks` -- the SDKs #103 copied out of external/. Third-party
                # source we did not write and cannot rename, and the docstring below already
                # argues the principle: prune vendored trees, do not exempt their files one
                # at a time.

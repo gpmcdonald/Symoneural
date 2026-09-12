@@ -67,7 +67,7 @@ def make_sandbox(tmp: Path) -> Path:
         "backend/apps/demo.py": "# ordinary production source\n",
         "backend/apps/test_demo.py": "# test source must not ship\n",
         "backend/apps/demo/tests/test_nested.py": "# nested test source must not ship\n",
-        "backend/vendor/sdk/example.py": "# adopted reference source must not ship\n",
+        "archive/vendor-sdks/sdk/example.py": "# adopted reference source must not ship\n",
         "deploy/bento/service.py": "# alternate non-live serving path\n",
         "desktop-client/src-tauri/Cargo.toml": "# separate deliverable\n",
         "yocto/oematch/pyproject.toml": "# separate package\n",
@@ -168,7 +168,7 @@ class BuildDebLeakGuardTests(unittest.TestCase):
         self.assertIn("opt/symoneural/backend/apps/demo.py", listing)
         for leak in ("remix/.env", "corpus.jsonl", "build_dataset.py"):
             self.assertNotIn(leak, listing, f"{leak} shipped in a clean build")
-        for nonprod in ("backend/vendor/", "test_demo.py", "/tests/", "deploy/bento/",
+        for nonprod in ("archive/vendor-sdks/", "test_demo.py", "/tests/", "deploy/bento/",
                         "desktop-client/", "yocto/", "garbo/", "incoming/",
                         "PROJECT-TASKS.md"):
             self.assertNotIn(nonprod, listing, f"non-production path {nonprod} shipped")
@@ -178,7 +178,7 @@ class BuildDebLeakGuardTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("backend/api.py", proc.stdout)
         self.assertIn("backend/apps/demo.py", proc.stdout)
-        self.assertNotIn("backend/vendor/", proc.stdout)
+        self.assertNotIn("archive/vendor-sdks/", proc.stdout)
         self.assertNotIn("test_demo.py", proc.stdout)
         self.assertEqual(list(out.glob("*.deb")), [])
 
